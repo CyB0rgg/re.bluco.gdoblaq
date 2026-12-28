@@ -1,9 +1,38 @@
 {
   "device": {
-    "settingsUpdated": "Inställningar uppdaterade, ansluter igen...",
+    "settingsUpdated": "Inställningar uppdaterade, återansluter...",
     "found": "Enhet hittad, ansluter...",
-    "addressChanged": "Enhetens adress har ändrats, ansluter igen...",
-    "lastSeenChanged": "Enheten är inte längre tillgänglig, ansluter igen..."
+    "addressChanged": "Enhetsadress ändrad, återansluter...",
+    "lastSeenChanged": "Enhet inte längre tillgänglig, återansluter...",
+    "unreachable": "GDO blaQ kan inte nås. Nytt försök varje minut."
   },
-  "unauthorised": "Obehörig. Kontrollera ditt användarnamn och lösenord"
+  "unauthorised": "Obehörig. Kontrollera ditt användarnamn och lösenord",
+  "discovery_method": {
+    "title": "Välj upptäcktsmetod",
+    "auto": {
+      "title": "Automatisk upptäckt",
+      "description": "Hitta automatiskt blaQ-enheter på ditt nätverk med mDNS-upptäckt. Detta är den rekommenderade metoden."
+    },
+    "manual": {
+      "title": "Manuell IP-adress",
+      "description": "Ange IP-adressen och porten för din blaQ-enhet manuellt. Använd detta om automatisk upptäckt inte fungerar."
+    },
+    "continue": "Fortsätt"
+  },
+  "manual_ip": {
+    "title": "Ange enhetsdetaljer",
+    "back": "← Tillbaka till upptäcktsmetod",
+    "ip_label": "IP-adress",
+    "ip_help": "Ange IP-adressen för din blaQ-enhet på ditt lokala nätverk",
+    "port_label": "Port",
+    "port_help": "Portnummer (vanligtvis 80 för HTTP)",
+    "name_label": "Enhetsnamn (valfritt)",
+    "name_help": "Anpassat namn för denna enhet (kommer att upptäckas automatiskt om det lämnas tomt)",
+    "example_title": "Exempel:",
+    "continue": "Testa anslutning"
+  },
+  "firmware": {
+    "notKnown": "okänd",
+    "available": "**__name__**: GDO blaQ-firmware __latest__ är tillgänglig (installerad: __installed__)."
+  }
 }

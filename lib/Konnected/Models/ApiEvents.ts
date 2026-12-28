@@ -9,6 +9,7 @@ export const enum ApiEvents {
   Openings = 'openings',
   WifiStrength = 'wifi_strength',
   DeviceId = 'device_id',
+  Connected = 'connected',
   Disconnected = 'disconnected',
   SecurityProtocol = 'security_protocol',
   WifiPercentage = 'wifi_percentage',
@@ -16,12 +17,14 @@ export const enum ApiEvents {
   IPAddress = 'ip_address',
   Door = 'door',
   Log = 'log',
+  Firmware = 'firmware',
 }
 export interface IApiEvents {
   [ApiEvents.Error]: (error: Error) => void | Promise<void>;
   [ApiEvents.Openings]: (value: number | null) => void | Promise<void>;
   [ApiEvents.WifiStrength]: (value: number) => void | Promise<void>;
   [ApiEvents.DeviceId]: (value: string) => void | Promise<void>;
+  [ApiEvents.Connected]: () => void | Promise<void>;
   [ApiEvents.Disconnected]: () => void | Promise<void>;
   [ApiEvents.Door]: (isClosed: boolean, position: number) => void | Promise<void>;
   [ApiEvents.SecurityProtocol]: (value: SecurityProtocols) => void | Promise<void>;
@@ -29,6 +32,7 @@ export interface IApiEvents {
   [ApiEvents.Uptime]: (value: number) => void | Promise<void>;
   [ApiEvents.IPAddress]: (value: string) => void | Promise<void>;
   [ApiEvents.Log]: (message: string) => void | Promise<void>;
+  [ApiEvents.Firmware]: (info: { projectName: string, projectVersion: string, esphomeVersion: string }) => void | Promise<void>;
 }
 
 export type IAllEvents = IApiEvents & SwitchEvents & AlarmEvents;

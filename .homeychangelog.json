@@ -10,5 +10,25 @@
   },
   "1.0.3": {
     "en": "fix: add error handling when device pushes invalid JSON"
+  },
+  "1.1.0": {
+    "en": "Works again with GDO blaQ firmware 1.7.0 (ESPHome 2026.11), which renamed all device entities: state updates and commands had stopped. Older firmware keeps working. New: add a device by IP address when automatic discovery cannot reach it (other VLAN or subnet)."
+  },
+  "1.1.1": {
+    "en": "Clearer device page: \"Synced: Yes/No\" replaces the confusing \"Sync issue: No\", the main toggle is called \"Garage door\", the wall button shows pressed yes/no, Learn and Toggle Only are no longer on the main page (still available in flows), and Re-sync, Reset door timings, Restart and Factory reset moved to the maintenance actions."
+  },
+  "1.2.0": {
+    "en": "First release as GDO blaQ (re.bluco.gdoblaq), continuing the community io.konnected.blaq app: New: connect over the ESPHome native API (like Home Assistant) by entering the device's API encryption key in the device settings. This keeps the GDO blaQ's watchdog satisfied, so it no longer needs Home Assistant connected to avoid restarting, and it is immune to web server changes. Without a key the app keeps using the web server."
+  },
+  "1.2.1": {
+    "en": "\"Motor running\" now follows the door while it opens or closes (the opener's own motor sensor does not report on all models)."
+  },
+  "1.2.2": {
+    "en": "Shows installed and latest GDO blaQ firmware in the device settings and tells you when Konnected publishes a newer build (notification and a flow trigger)."
+  },
+  "1.3.0": {
+    "en": "Works with the firmware Konnected ships without any setup: connects over the native API without a key, which also stops the restarts every 15 minutes. Automatic discovery fixed. Shows when the GDO blaQ is offline and reconnects by itself. All texts in 12 languages.",
+    "nl": "Werkt zonder instellingen met de standaardfirmware van Konnected: verbindt zonder sleutel via de native API, wat ook de herstarts elke 15 minuten stopt. Automatisch zoeken hersteld. Toont wanneer de GDO blaQ offline is en verbindt zelf opnieuw. Alle teksten in 12 talen.",
+    "de": "Funktioniert ohne Einrichtung mit der Standardfirmware von Konnected: Verbindung über die Native API ohne Schlüssel, das beendet auch die Neustarts alle 15 Minuten. Automatische Suche repariert. Zeigt, wenn der GDO blaQ offline ist, und verbindet sich selbst neu. Alle Texte in 12 Sprachen."
   }
 }

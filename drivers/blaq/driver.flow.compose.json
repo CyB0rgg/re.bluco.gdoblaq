@@ -1,0 +1,75 @@
+{
+  "triggers": [
+    {
+      "id": "firmware_update_available",
+      "title": {
+        "en": "A firmware update is available",
+        "nl": "Er is een firmware-update beschikbaar",
+        "de": "Ein Firmware-Update ist verfügbar",
+        "fr": "Une mise à jour du micrologiciel est disponible",
+        "it": "È disponibile un aggiornamento firmware",
+        "sv": "En firmwareuppdatering är tillgänglig",
+        "no": "En fastvareoppdatering er tilgjengelig",
+        "es": "Hay una actualización de firmware disponible",
+        "da": "En firmwareopdatering er tilgængelig",
+        "ru": "Доступно обновление прошивки",
+        "pl": "Dostępna jest aktualizacja oprogramowania",
+        "ko": "펌웨어 업데이트가 있습니다"
+      },
+      "hint": {
+        "en": "Konnected has published a newer version for this GDO blaQ. Starts once per new version.",
+        "nl": "Konnected heeft een nieuwere versie voor deze GDO blaQ uitgebracht. Start één keer per nieuwe versie.",
+        "de": "Konnected hat eine neuere Version für diesen GDO blaQ veröffentlicht. Startet einmal pro neuer Version.",
+        "fr": "Konnected a publié une version plus récente pour ce GDO blaQ. Se déclenche une fois par nouvelle version.",
+        "it": "Konnected ha pubblicato una versione più recente per questo GDO blaQ. Si avvia una volta per ogni nuova versione.",
+        "sv": "Konnected har släppt en nyare version för denna GDO blaQ. Startar en gång per ny version.",
+        "no": "Konnected har gitt ut en nyere versjon for denne GDO blaQ. Starter én gang per ny versjon.",
+        "es": "Konnected ha publicado una versión más reciente para este GDO blaQ. Se inicia una vez por versión nueva.",
+        "da": "Konnected har udgivet en nyere version til denne GDO blaQ. Starter én gang pr. ny version.",
+        "ru": "Konnected выпустила новую версию для этого GDO blaQ. Срабатывает один раз для каждой новой версии.",
+        "pl": "Konnected wydał nowszą wersję dla tego GDO blaQ. Uruchamia się raz dla każdej nowej wersji.",
+        "ko": "Konnected에서 이 GDO blaQ의 새 버전을 공개했습니다. 새 버전마다 한 번 시작됩니다."
+      },
+      "tokens": [
+        {
+          "name": "installed",
+          "type": "string",
+          "title": {
+            "en": "Installed version",
+            "nl": "Geïnstalleerde versie",
+            "de": "Installierte Version",
+            "fr": "Version installée",
+            "it": "Versione installata",
+            "sv": "Installerad version",
+            "no": "Installert versjon",
+            "es": "Versión instalada",
+            "da": "Installeret version",
+            "ru": "Установленная версия",
+            "pl": "Zainstalowana wersja",
+            "ko": "설치된 버전"
+          },
+          "example": "1.7.1"
+        },
+        {
+          "name": "latest",
+          "type": "string",
+          "title": {
+            "en": "Latest version",
+            "nl": "Nieuwste versie",
+            "de": "Neueste Version",
+            "fr": "Dernière version",
+            "it": "Ultima versione",
+            "sv": "Senaste version",
+            "no": "Nyeste versjon",
+            "es": "Última versión",
+            "da": "Nyeste version",
+            "ru": "Последняя версия",
+            "pl": "Najnowsza wersja",
+            "ko": "최신 버전"
+          },
+          "example": "1.7.2"
+        }
+      ]
+    }
+  ]
+}

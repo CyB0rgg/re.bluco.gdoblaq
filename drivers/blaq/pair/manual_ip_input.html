@@ -1,0 +1,294 @@
+<!--
+Manual IP Input Feature
+Author: CyB0rgg <dev@bluco.re>
+Description: Manual IP address input form for blaQ device pairing
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual IP Input</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease;
+        }
+        input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #5476FB;
+        }
+        .input-group {
+            display: flex;
+            gap: 12px;
+        }
+        .input-group .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        .help-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+        .example {
+            background-color: #f8f9ff;
+            border: 1px solid #e0e6ff;
+            border-radius: 4px;
+            padding: 12px;
+            margin: 16px 0;
+        }
+        .example-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .example-text {
+            font-size: 14px;
+            color: #666;
+            font-family: monospace;
+        }
+        .continue-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #5476FB;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.2s ease;
+        }
+        .continue-btn:hover {
+            background-color: #4366e8;
+        }
+        .continue-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            color: #5476FB;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 16px;
+            padding: 0;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-btn" id="back-btn" data-i18n="manual_ip.back">← Back to discovery method</button>
+        
+        <h2 data-i18n="manual_ip.title">Enter Device Details</h2>
+        
+        <form id="manual-ip-form">
+            <div class="form-group">
+                <label for="ip-address" data-i18n="manual_ip.ip_label">IP Address</label>
+                <input type="text" id="ip-address" name="ipAddress" placeholder="192.168.1.100" required>
+                <div class="help-text" data-i18n="manual_ip.ip_help">
+                    Enter the IP address of your blaQ device on your local network
+                </div>
+                <div class="error" id="ip-error" style="display: none;"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="port" data-i18n="manual_ip.port_label">Port</label>
+                <input type="number" id="port" name="port" value="80" min="1" max="65535" required>
+                <div class="help-text" data-i18n="manual_ip.port_help">
+                    Port number (usually 80 for HTTP)
+                </div>
+                <div class="error" id="port-error" style="display: none;"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="device-name" data-i18n="manual_ip.name_label">Device Name (Optional)</label>
+                <input type="text" id="device-name" name="deviceName" placeholder="My blaQ Device">
+                <div class="help-text" data-i18n="manual_ip.name_help">
+                    Custom name for this device (will be auto-detected if left empty)
+                </div>
+            </div>
+            
+            <div class="example">
+                <div class="example-title" data-i18n="manual_ip.example_title">Example:</div>
+                <div class="example-text">
+                    IP Address: 192.168.1.100<br>
+                    Port: 80
+                </div>
+            </div>
+            
+            <button type="submit" class="continue-btn" id="continue-btn" data-i18n="manual_ip.continue">
+                Test Connection
+            </button>
+        </form>
+    </div>
+
+    <script type="text/javascript">
+        // IP address validation regex
+        const ipRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
+        
+        // Form elements
+        const form = document.getElementById('manual-ip-form');
+        const ipInput = document.getElementById('ip-address');
+        const portInput = document.getElementById('port');
+        const nameInput = document.getElementById('device-name');
+        const continueBtn = document.getElementById('continue-btn');
+        const backBtn = document.getElementById('back-btn');
+        
+        // Error elements
+        const ipError = document.getElementById('ip-error');
+        const portError = document.getElementById('port-error');
+        
+        // Validation functions
+        function validateIP(ip) {
+            if (!ip) return 'IP address is required';
+            if (!ipRegex.test(ip)) return 'Please enter a valid IP address';
+            return null;
+        }
+        
+        function validatePort(port) {
+            const portNum = parseInt(port);
+            if (!port) return 'Port is required';
+            if (isNaN(portNum) || portNum < 1 || portNum > 65535) {
+                return 'Port must be between 1 and 65535';
+            }
+            return null;
+        }
+        
+        function showError(element, message) {
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+        
+        function hideError(element) {
+            element.style.display = 'none';
+        }
+        
+        // Real-time validation
+        ipInput.addEventListener('blur', function() {
+            const error = validateIP(this.value);
+            if (error) {
+                showError(ipError, error);
+                this.style.borderColor = '#e74c3c';
+            } else {
+                hideError(ipError);
+                this.style.borderColor = '#e0e0e0';
+            }
+        });
+        
+        portInput.addEventListener('blur', function() {
+            const error = validatePort(this.value);
+            if (error) {
+                showError(portError, error);
+                this.style.borderColor = '#e74c3c';
+            } else {
+                hideError(portError);
+                this.style.borderColor = '#e0e0e0';
+            }
+        });
+        
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const ipAddress = ipInput.value.trim();
+            const port = parseInt(portInput.value);
+            const deviceName = nameInput.value.trim();
+            
+            // Validate inputs
+            const ipErr = validateIP(ipAddress);
+            const portErr = validatePort(portInput.value);
+            
+            if (ipErr) {
+                showError(ipError, ipErr);
+                ipInput.style.borderColor = '#e74c3c';
+                return;
+            }
+            
+            if (portErr) {
+                showError(portError, portErr);
+                portInput.style.borderColor = '#e74c3c';
+                return;
+            }
+            
+            // Disable button and show loading state
+            continueBtn.disabled = true;
+            continueBtn.textContent = 'Testing Connection...';
+            
+            // Send data to driver
+            Homey.emit('manual_ip_input', {
+                ipAddress: ipAddress,
+                port: port,
+                deviceName: deviceName || null
+            }, (error) => {
+                continueBtn.disabled = false;
+                continueBtn.textContent = 'Test Connection';
+                
+                if (error) {
+                    Homey.alert(error);
+                    return;
+                }
+            });
+        });
+        
+        // Back button
+        backBtn.addEventListener('click', function() {
+            Homey.emit('back_to_discovery_method', (error) => {
+                if (error) {
+                    Homey.alert(error);
+                }
+            });
+        });
+        
+        // Focus on IP input when page loads
+        window.addEventListener('load', function() {
+            ipInput.focus();
+        });
+    </script>
+</body>
+</html>

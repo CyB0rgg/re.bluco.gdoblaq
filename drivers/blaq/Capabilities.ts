@@ -2,12 +2,12 @@
 
 export const Capabilities = {
   OnOff: 'onoff',
+  Synced: 'gdo_synced',
   Alarm: {
-    NotSynced: 'alarm_generic.not_synced',
     MotorRunning: 'alarm_running.motor',
     Obstruction: 'alarm_generic.obstruction',
     Motion: 'alarm_motion',
-    WallButton: 'alarm_contact.wall_button',
+    WallButton: 'alarm_generic.wall_button',
   },
   Light: {
     OnOff: 'onoff.light',
@@ -35,5 +35,8 @@ export const Capabilities = {
     Learn: 'onoff.learn',
   },
 } as const;
+
+/** Capabilities replaced in 1.1.1, removed from existing devices on init. */
+export const RetiredCapabilities = ['alarm_generic.not_synced', 'alarm_contact.wall_button'] as const;
 
 export default Capabilities;

@@ -10,15 +10,8 @@
       {
         "field": "txt.project_name",
         "match": {
-          "type": "string",
-          "value": "konnected.garage-door"
-        }
-      },
-      {
-        "field": "txt.web_api",
-        "match": {
-          "type": "string",
-          "value": "true"
+          "type": "regex",
+          "value": "^konnected\\.garage-door-gdov2-q$"
         }
       }
     ]

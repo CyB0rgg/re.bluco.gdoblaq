@@ -1,9 +1,38 @@
 {
   "device": {
-    "settingsUpdated": "Impostazioni aggiornate, riconnessione in corso...",
-    "found": "Dispositivo trovato, connessione in corso...",
-    "addressChanged": "Indirizzo del dispositivo modificato, riconnessione in corso...",
-    "lastSeenChanged": "Dispositivo non più disponibile, riconnessione in corso..."
+    "settingsUpdated": "Impostazioni aggiornate, riconnessione...",
+    "found": "Dispositivo trovato, connessione...",
+    "addressChanged": "Indirizzo del dispositivo cambiato, riconnessione...",
+    "lastSeenChanged": "Dispositivo non più disponibile, riconnessione...",
+    "unreachable": "Il GDO blaQ non è raggiungibile. Nuovo tentativo ogni minuto."
   },
-  "unauthorised": "Non autorizzato. Si prega di controllare nome utente e password"
+  "unauthorised": "Non autorizzato. Controlla il tuo nome utente e password",
+  "discovery_method": {
+    "title": "Scegli metodo di scoperta",
+    "auto": {
+      "title": "Scoperta automatica",
+      "description": "Trova automaticamente i dispositivi blaQ sulla tua rete usando la scoperta mDNS. Questo è il metodo raccomandato."
+    },
+    "manual": {
+      "title": "Indirizzo IP manuale",
+      "description": "Inserisci manualmente l'indirizzo IP e la porta del tuo dispositivo blaQ. Usa questo se la scoperta automatica non funziona."
+    },
+    "continue": "Continua"
+  },
+  "manual_ip": {
+    "title": "Inserisci dettagli dispositivo",
+    "back": "← Torna al metodo di scoperta",
+    "ip_label": "Indirizzo IP",
+    "ip_help": "Inserisci l'indirizzo IP del tuo dispositivo blaQ sulla tua rete locale",
+    "port_label": "Porta",
+    "port_help": "Numero di porta (solitamente 80 per HTTP)",
+    "name_label": "Nome dispositivo (opzionale)",
+    "name_help": "Nome personalizzato per questo dispositivo (verrà rilevato automaticamente se lasciato vuoto)",
+    "example_title": "Esempio:",
+    "continue": "Testa connessione"
+  },
+  "firmware": {
+    "notKnown": "non nota",
+    "available": "**__name__**: è disponibile il firmware GDO blaQ __latest__ (installato: __installed__)."
+  }
 }

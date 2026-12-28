@@ -3,7 +3,36 @@
     "settingsUpdated": "Einstellungen aktualisiert, verbinde erneut...",
     "found": "Gerät gefunden, verbinde...",
     "addressChanged": "Geräteadresse geändert, verbinde erneut...",
-    "lastSeenChanged": "Gerät nicht mehr verfügbar, verbinde erneut..."
+    "lastSeenChanged": "Gerät nicht mehr verfügbar, verbinde erneut...",
+    "unreachable": "Der GDO blaQ ist nicht erreichbar. Es wird jede Minute erneut versucht."
   },
-  "unauthorised": "Nicht autorisiert. Bitte überprüfen Sie Ihren Benutzernamen und Ihr Passwort"
+  "unauthorised": "Nicht autorisiert. Bitte überprüfen Sie Ihren Benutzernamen und Ihr Passwort",
+  "discovery_method": {
+    "title": "Erkennungsmethode wählen",
+    "auto": {
+      "title": "Automatische Erkennung",
+      "description": "Finde automatisch blaQ-Geräte in Ihrem Netzwerk mit mDNS-Erkennung. Dies ist die empfohlene Methode."
+    },
+    "manual": {
+      "title": "Manuelle IP-Adresse",
+      "description": "Geben Sie die IP-Adresse und den Port Ihres blaQ-Geräts manuell ein. Verwenden Sie dies, wenn die automatische Erkennung nicht funktioniert."
+    },
+    "continue": "Weiter"
+  },
+  "manual_ip": {
+    "title": "Gerätedetails eingeben",
+    "back": "← Zurück zur Erkennungsmethode",
+    "ip_label": "IP-Adresse",
+    "ip_help": "Geben Sie die IP-Adresse Ihres blaQ-Geräts in Ihrem lokalen Netzwerk ein",
+    "port_label": "Port",
+    "port_help": "Portnummer (normalerweise 80 für HTTP)",
+    "name_label": "Gerätename (optional)",
+    "name_help": "Benutzerdefinierter Name für dieses Gerät (wird automatisch erkannt, wenn leer gelassen)",
+    "example_title": "Beispiel:",
+    "continue": "Verbindung testen"
+  },
+  "firmware": {
+    "notKnown": "nicht bekannt",
+    "available": "**__name__**: GDO blaQ-Firmware __latest__ ist verfügbar (installiert: __installed__)."
+  }
 }

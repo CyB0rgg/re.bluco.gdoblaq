@@ -3,7 +3,36 @@
     "settingsUpdated": "Instellingen bijgewerkt, opnieuw verbinden...",
     "found": "Apparaat gevonden, verbinding maken...",
     "addressChanged": "Apparaatadres gewijzigd, opnieuw verbinden...",
-    "lastSeenChanged": "Apparaat niet langer beschikbaar, opnieuw verbinden..."
+    "lastSeenChanged": "Apparaat niet langer beschikbaar, opnieuw verbinden...",
+    "unreachable": "De GDO blaQ is niet bereikbaar. Er wordt elke minuut opnieuw geprobeerd."
   },
-  "unauthorised": "Ongeautoriseerd. Controleer uw gebruikersnaam en wachtwoord"
+  "unauthorised": "Ongeautoriseerd. Controleer uw gebruikersnaam en wachtwoord",
+  "discovery_method": {
+    "title": "Kies ontdekkingsmethode",
+    "auto": {
+      "title": "Automatische ontdekking",
+      "description": "Vind automatisch blaQ-apparaten op uw netwerk met mDNS-ontdekking. Dit is de aanbevolen methode."
+    },
+    "manual": {
+      "title": "Handmatig IP-adres",
+      "description": "Voer het IP-adres en de poort van uw blaQ-apparaat handmatig in. Gebruik dit als automatische ontdekking niet werkt."
+    },
+    "continue": "Doorgaan"
+  },
+  "manual_ip": {
+    "title": "Voer apparaatgegevens in",
+    "back": "← Terug naar ontdekkingsmethode",
+    "ip_label": "IP-adres",
+    "ip_help": "Voer het IP-adres van uw blaQ-apparaat op uw lokale netwerk in",
+    "port_label": "Poort",
+    "port_help": "Poortnummer (meestal 80 voor HTTP)",
+    "name_label": "Apparaatnaam (optioneel)",
+    "name_help": "Aangepaste naam voor dit apparaat (wordt automatisch gedetecteerd als leeg gelaten)",
+    "example_title": "Voorbeeld:",
+    "continue": "Verbinding testen"
+  },
+  "firmware": {
+    "notKnown": "niet bekend",
+    "available": "**__name__**: GDO blaQ-firmware __latest__ is beschikbaar (geïnstalleerd: __installed__)."
+  }
 }

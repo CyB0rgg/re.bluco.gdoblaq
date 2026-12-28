@@ -3,7 +3,36 @@
     "settingsUpdated": "Paramètres mis à jour, reconnexion...",
     "found": "Appareil trouvé, connexion...",
     "addressChanged": "Adresse de l'appareil modifiée, reconnexion...",
-    "lastSeenChanged": "Appareil plus disponible, reconnexion..."
+    "lastSeenChanged": "Appareil plus disponible, reconnexion...",
+    "unreachable": "Le GDO blaQ est injoignable. Nouvelle tentative chaque minute."
   },
-  "unauthorised": "Non autorisé. Veuillez vérifier votre nom d'utilisateur et votre mot de passe"
+  "unauthorised": "Non autorisé. Veuillez vérifier votre nom d'utilisateur et votre mot de passe",
+  "discovery_method": {
+    "title": "Choisir la méthode de découverte",
+    "auto": {
+      "title": "Découverte automatique",
+      "description": "Trouvez automatiquement les appareils blaQ sur votre réseau en utilisant la découverte mDNS. C'est la méthode recommandée."
+    },
+    "manual": {
+      "title": "Adresse IP manuelle",
+      "description": "Entrez manuellement l'adresse IP et le port de votre appareil blaQ. Utilisez ceci si la découverte automatique ne fonctionne pas."
+    },
+    "continue": "Continuer"
+  },
+  "manual_ip": {
+    "title": "Entrer les détails de l'appareil",
+    "back": "← Retour à la méthode de découverte",
+    "ip_label": "Adresse IP",
+    "ip_help": "Entrez l'adresse IP de votre appareil blaQ sur votre réseau local",
+    "port_label": "Port",
+    "port_help": "Numéro de port (généralement 80 pour HTTP)",
+    "name_label": "Nom de l'appareil (optionnel)",
+    "name_help": "Nom personnalisé pour cet appareil (sera détecté automatiquement si laissé vide)",
+    "example_title": "Exemple:",
+    "continue": "Tester la connexion"
+  },
+  "firmware": {
+    "notKnown": "inconnue",
+    "available": "**__name__** : le micrologiciel GDO blaQ __latest__ est disponible (installé : __installed__)."
+  }
 }

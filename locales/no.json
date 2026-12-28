@@ -1,9 +1,38 @@
 {
   "device": {
-    "settingsUpdated": "Innstillinger oppdatert, kobler til igjen...",
+    "settingsUpdated": "Innstillinger oppdatert, kobler til på nytt...",
     "found": "Enhet funnet, kobler til...",
-    "addressChanged": "Enhetens adresse er endret, kobler til igjen...",
-    "lastSeenChanged": "Enhet ikke lenger tilgjengelig, kobler til igjen..."
+    "addressChanged": "Enhetsadresse endret, kobler til på nytt...",
+    "lastSeenChanged": "Enhet ikke lenger tilgjengelig, kobler til på nytt...",
+    "unreachable": "GDO blaQ kan ikke nås. Prøver på nytt hvert minutt."
   },
-  "unauthorised": "Uautorisert. Vennligst sjekk brukernavn og passord"
+  "unauthorised": "Ikke autorisert. Sjekk brukernavn og passord",
+  "discovery_method": {
+    "title": "Velg oppdagelsesmetode",
+    "auto": {
+      "title": "Automatisk oppdagelse",
+      "description": "Finn automatisk blaQ-enheter på nettverket ditt ved hjelp av mDNS-oppdagelse. Dette er den anbefalte metoden."
+    },
+    "manual": {
+      "title": "Manuell IP-adresse",
+      "description": "Skriv inn IP-adressen og porten til blaQ-enheten din manuelt. Bruk dette hvis automatisk oppdagelse ikke fungerer."
+    },
+    "continue": "Fortsett"
+  },
+  "manual_ip": {
+    "title": "Skriv inn enhetsdetaljer",
+    "back": "← Tilbake til oppdagelsesmetode",
+    "ip_label": "IP-adresse",
+    "ip_help": "Skriv inn IP-adressen til blaQ-enheten din på det lokale nettverket",
+    "port_label": "Port",
+    "port_help": "Portnummer (vanligvis 80 for HTTP)",
+    "name_label": "Enhetsnavn (valgfritt)",
+    "name_help": "Tilpasset navn for denne enheten (vil bli oppdaget automatisk hvis tomt)",
+    "example_title": "Eksempel:",
+    "continue": "Test tilkobling"
+  },
+  "firmware": {
+    "notKnown": "ukjent",
+    "available": "**__name__**: GDO blaQ-fastvare __latest__ er tilgjengelig (installert: __installed__)."
+  }
 }

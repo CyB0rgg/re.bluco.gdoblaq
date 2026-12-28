@@ -2,6 +2,58 @@
   {
     "type": "group",
     "label": {
+      "en": "ESPHome native API",
+      "nl": "ESPHome native API",
+      "de": "ESPHome Native API",
+      "fr": "API native ESPHome",
+      "it": "API nativa ESPHome",
+      "sv": "ESPHome native API",
+      "no": "ESPHome native API",
+      "es": "API nativa de ESPHome",
+      "da": "ESPHome native API",
+      "ru": "Нативный API ESPHome",
+      "pl": "Natywne API ESPHome",
+      "ko": "ESPHome 네이티브 API"
+    },
+    "children": [
+      {
+        "id": "api_encryption_key",
+        "type": "password",
+        "label": {
+          "en": "API encryption key (optional)",
+          "nl": "API-encryptiesleutel (optioneel)",
+          "de": "API-Verschlüsselungsschlüssel (optional)",
+          "fr": "Clé de chiffrement de l'API (facultatif)",
+          "it": "Chiave di crittografia API (facoltativa)",
+          "sv": "API-krypteringsnyckel (valfritt)",
+          "no": "API-krypteringsnøkkel (valgfritt)",
+          "es": "Clave de cifrado de la API (opcional)",
+          "da": "API-krypteringsnøgle (valgfri)",
+          "ru": "Ключ шифрования API (необязательно)",
+          "pl": "Klucz szyfrowania API (opcjonalnie)",
+          "ko": "API 암호화 키 (선택 사항)"
+        },
+        "value": "",
+        "hint": {
+          "en": "Leave empty unless your GDO blaQ asks for a key. It does once you have adopted it in ESPHome (for example in Home Assistant): copy the key from there. Without a key the app connects unencrypted on your own network, and uses the web server if the native API refuses.",
+          "nl": "Laat leeg, tenzij je GDO blaQ om een sleutel vraagt. Dat gebeurt zodra je hem in ESPHome hebt geadopteerd (bijvoorbeeld in Home Assistant): kopieer de sleutel daaruit. Zonder sleutel verbindt de app onversleuteld binnen je eigen netwerk, en via de webserver als de native API weigert.",
+          "de": "Leer lassen, außer dein GDO blaQ verlangt einen Schlüssel. Das ist der Fall, sobald du ihn in ESPHome übernommen hast (zum Beispiel in Home Assistant): Kopiere den Schlüssel von dort. Ohne Schlüssel verbindet sich die App unverschlüsselt im eigenen Netzwerk und nutzt den Webserver, falls die Native API ablehnt.",
+          "fr": "Laissez vide, sauf si votre GDO blaQ demande une clé. C'est le cas dès que vous l'avez adopté dans ESPHome (par exemple dans Home Assistant) : copiez la clé depuis là. Sans clé, l'application se connecte sans chiffrement sur votre propre réseau, et utilise le serveur web si l'API native refuse.",
+          "it": "Lascia vuoto, a meno che il GDO blaQ non richieda una chiave. Succede quando lo hai adottato in ESPHome (per esempio in Home Assistant): copia la chiave da lì. Senza chiave l'app si collega senza crittografia nella tua rete e usa il server web se l'API nativa rifiuta.",
+          "sv": "Lämna tomt om inte din GDO blaQ kräver en nyckel. Det gör den när du har lagt till den i ESPHome (till exempel i Home Assistant): kopiera nyckeln därifrån. Utan nyckel ansluter appen okrypterat i ditt eget nätverk och använder webbservern om native API nekar.",
+          "no": "La stå tomt med mindre din GDO blaQ krever en nøkkel. Det gjør den når du har lagt den til i ESPHome (for eksempel i Home Assistant): kopier nøkkelen derfra. Uten nøkkel kobler appen til ukryptert på ditt eget nettverk, og bruker webserveren hvis native API avviser.",
+          "es": "Déjalo vacío salvo que tu GDO blaQ pida una clave. Lo hace cuando lo has adoptado en ESPHome (por ejemplo, en Home Assistant): copia la clave de ahí. Sin clave, la app se conecta sin cifrar dentro de tu red y usa el servidor web si la API nativa la rechaza.",
+          "da": "Lad stå tomt, medmindre din GDO blaQ kræver en nøgle. Det gør den, når du har tilføjet den i ESPHome (for eksempel i Home Assistant): kopiér nøglen derfra. Uden nøgle forbinder appen ukrypteret på dit eget netværk og bruger webserveren, hvis native API afviser.",
+          "ru": "Оставьте пустым, если GDO blaQ не требует ключ. Он требуется, если вы добавили устройство в ESPHome (например, в Home Assistant): скопируйте ключ оттуда. Без ключа приложение подключается без шифрования в вашей сети, а при отказе нативного API использует веб-сервер.",
+          "pl": "Pozostaw puste, chyba że GDO blaQ wymaga klucza. Dzieje się tak, gdy dodasz go do ESPHome (na przykład w Home Assistant): skopiuj klucz stamtąd. Bez klucza aplikacja łączy się bez szyfrowania w Twojej sieci, a gdy natywne API odmówi, używa serwera WWW.",
+          "ko": "GDO blaQ가 키를 요구하지 않으면 비워 두세요. ESPHome(예: Home Assistant)에 기기를 등록한 경우 필요하며, 그곳에서 키를 복사하세요. 키가 없으면 앱은 내부 네트워크에서 암호화 없이 연결하고, 네이티브 API가 거부하면 웹 서버를 사용합니다."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
       "en": "Local Web API Details",
       "nl": "Lokale Web API Details",
       "de": "Details zur lokalen Web-API",
@@ -33,11 +85,11 @@
           "pl": "Nazwa użytkownika",
           "ko": "사용자 이름"
         },
-        "value:": ""
+        "value": ""
       },
       {
         "id": "password",
-        "type": "text",
+        "type": "password",
         "label": {
           "en": "Password",
           "nl": "Wachtwoord",
@@ -53,6 +105,91 @@
           "ko": "비밀번호"
         },
         "value": ""
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Firmware",
+      "nl": "Firmware",
+      "de": "Firmware",
+      "fr": "Micrologiciel",
+      "it": "Firmware",
+      "sv": "Firmware",
+      "no": "Fastvare",
+      "es": "Firmware",
+      "da": "Firmware",
+      "ru": "Прошивка",
+      "pl": "Oprogramowanie układowe",
+      "ko": "펌웨어"
+    },
+    "children": [
+      {
+        "id": "firmware_installed",
+        "type": "label",
+        "label": {
+          "en": "Installed",
+          "nl": "Geïnstalleerd",
+          "de": "Installiert",
+          "fr": "Installé",
+          "it": "Installato",
+          "sv": "Installerad",
+          "no": "Installert",
+          "es": "Instalado",
+          "da": "Installeret",
+          "ru": "Установлена",
+          "pl": "Zainstalowane",
+          "ko": "설치됨"
+        },
+        "value": "",
+        "hint": {
+          "en": "What the GDO blaQ reports about itself.",
+          "nl": "Wat de GDO blaQ zelf doorgeeft.",
+          "de": "Was der GDO blaQ selbst meldet.",
+          "fr": "Ce que le GDO blaQ indique lui-même.",
+          "it": "Quanto comunicato dal GDO blaQ stesso.",
+          "sv": "Vad GDO blaQ själv rapporterar.",
+          "no": "Det GDO blaQ selv rapporterer.",
+          "es": "Lo que indica el propio GDO blaQ.",
+          "da": "Hvad GDO blaQ selv oplyser.",
+          "ru": "По данным самого GDO blaQ.",
+          "pl": "Według danych podanych przez GDO blaQ.",
+          "ko": "GDO blaQ가 직접 알려 주는 버전입니다."
+        }
+      },
+      {
+        "id": "firmware_latest",
+        "type": "label",
+        "label": {
+          "en": "Latest from Konnected",
+          "nl": "Nieuwste van Konnected",
+          "de": "Neueste von Konnected",
+          "fr": "Dernière version de Konnected",
+          "it": "Ultima di Konnected",
+          "sv": "Senaste från Konnected",
+          "no": "Nyeste fra Konnected",
+          "es": "Última de Konnected",
+          "da": "Nyeste fra Konnected",
+          "ru": "Последняя от Konnected",
+          "pl": "Najnowsze od Konnected",
+          "ko": "Konnected 최신 버전"
+        },
+        "value": "",
+        "hint": {
+          "en": "Newest release for this model, checked when the app connects and once a day. Homey only tells you about it and does not install it.",
+          "nl": "Nieuwste versie voor dit model, gecontroleerd bij het verbinden en eens per dag. Homey meldt het alleen en installeert niets.",
+          "de": "Neueste Version für dieses Modell, geprüft beim Verbinden und einmal täglich. Homey informiert nur und installiert nichts.",
+          "fr": "Dernière version pour ce modèle, vérifiée à la connexion et une fois par jour. Homey vous informe seulement et n'installe rien.",
+          "it": "Versione più recente per questo modello, controllata alla connessione e una volta al giorno. Homey avvisa soltanto e non installa nulla.",
+          "sv": "Senaste versionen för den här modellen, kontrolleras vid anslutning och en gång om dagen. Homey meddelar bara och installerar inget.",
+          "no": "Nyeste versjon for denne modellen, sjekkes ved tilkobling og én gang om dagen. Homey varsler bare og installerer ikke noe.",
+          "es": "Versión más reciente para este modelo, se comprueba al conectar y una vez al día. Homey solo avisa y no instala nada.",
+          "da": "Nyeste version til denne model, tjekkes ved forbindelse og én gang om dagen. Homey giver kun besked og installerer intet.",
+          "ru": "Последняя версия для этой модели; проверяется при подключении и раз в день. Homey только сообщает о ней и ничего не устанавливает.",
+          "pl": "Najnowsza wersja dla tego modelu, sprawdzana przy połączeniu i raz dziennie. Homey tylko informuje i niczego nie instaluje.",
+          "ko": "이 모델의 최신 버전으로, 연결할 때와 하루에 한 번 확인합니다. Homey는 알려 주기만 하고 설치하지는 않습니다."
+        }
       }
     ]
   }

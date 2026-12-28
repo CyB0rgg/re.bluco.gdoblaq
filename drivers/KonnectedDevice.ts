@@ -4,10 +4,115 @@ import Homey from 'homey';
 import * as Konnected from '../lib/Konnected';
 import { KonnectedApp } from '../app';
 
+/** Device events that carry a value (all but the connection events). */
+type ValueEvents = Exclude<Konnected.Events, Konnected.Events.Connected | Konnected.Events.Disconnected>;
+
 export class KonnectedDevice extends Homey.Device {
 
   app: KonnectedApp = this.homey.app as KonnectedApp;
   api: Konnected.Api = new Konnected.Api();
+
+  /**
+   * Every `this.api.on(...)` registration, kept so it can be re-applied when the transport
+   * changes (web server <-> ESPHome native API) without re-registering capability listeners,
+   * which call `this.api` at invocation time and so follow the switch automatically.
+   */
+  private readonly apiBindings: Array<() => void> = [];
+
+  protected bindApi(binding: () => void): void {
+    this.apiBindings.push(binding);
+    binding();
+  }
+
+  private reconnectTimer: NodeJS.Timeout | null = null;
+  private lostTimer: NodeJS.Timeout | null = null;
+
+  /**
+   * Transports to try, in order. With an API encryption key only the native API is used: a wrong key must
+   * show as an error instead of quietly falling back. Without a key the native API comes first, because
+   * Konnected's firmware restarts every 15 minutes when no native API client is connected; the web server
+   * is the fallback for devices whose native API needs a key we do not have.
+   */
+  protected createApis(): Konnected.Api[] {
+    const key = String(this.getSetting('api_encryption_key') || '').trim();
+    return key ? [new Konnected.NativeApi(key)] : [new Konnected.NativeApi(''), new Konnected.Api()];
+  }
+
+  /** Makes `next` the current transport and re-applies the event bindings to it. */
+  private useApi(next: Konnected.Api): void {
+    this.api.disconnect();
+    this.api.removeAllListeners();
+    this.api.on(Konnected.Events.Error, () => undefined); // a late error of the old transport must not end the app
+    this.api = next;
+    for (const binding of this.apiBindings) {
+      binding();
+    }
+  }
+
+  /** Connects over the first transport that answers. */
+  protected async connectTransport(details: { ipAddress: string, port: number }): Promise<void> {
+    const options = {
+      ...details,
+      username: this.getSetting('username') || '',
+      password: this.getSetting('password') || '',
+    };
+    let lastError: Error = new Error('No connection');
+    for (const api of this.createApis()) {
+      this.useApi(api);
+      try {
+        await api.connect(options);
+        return;
+      } catch (error) {
+        lastError = error as Error;
+        this.log(`${api instanceof Konnected.NativeApi ? 'Native API' : 'Web server'} not used:`, lastError?.message);
+        api.disconnect();
+      }
+    }
+    throw lastError;
+  }
+
+  /** Reconnects with the current settings, at the address used last. */
+  protected async reconnect(): Promise<void> {
+    const data = this.getData();
+    await this.connectTransport({ ipAddress: this.api.ipAddress || data.address, port: data.port || 80 });
+    await this.setAvailable();
+  }
+
+  /** What the user reads when a connection fails; the technical message goes to the log. */
+  private reason(error: unknown): string {
+    if (error instanceof Konnected.Errors.UnauthorizedError) return this.app.locale.UNAUTHORISED;
+    return this.homey.__('device.unreachable');
+  }
+
+  /** Tries again in a minute, for as long as the device cannot be reached. */
+  protected scheduleReconnect(): void {
+    if (this.reconnectTimer) return;
+    this.reconnectTimer = this.homey.setTimeout(() => {
+      this.reconnectTimer = null;
+      if (this.api.connected) return;
+      this.reconnect().catch((error: Error) => {
+        this.log('Still not connected:', error?.message);
+        this.scheduleReconnect();
+      });
+    }, 60 * 1000);
+  }
+
+  /** Marks the device unavailable when its connection stays away for a minute, instead of showing an old state. */
+  protected watchConnection(): void {
+    this.bindApi(() => this.api.on(Konnected.Events.Disconnected, () => {
+      if (this.lostTimer) return;
+      this.lostTimer = this.homey.setTimeout(() => {
+        this.lostTimer = null;
+        if (this.api.connected) return;
+        this.setUnavailable(this.homey.__('device.unreachable')).catch(this.error);
+      }, 60 * 1000);
+    }));
+    this.bindApi(() => this.api.on(Konnected.Events.Connected, () => {
+      if (this.lostTimer) this.homey.clearTimeout(this.lostTimer);
+      this.lostTimer = null;
+      this.setAvailable().catch(this.error);
+    }));
+  }
 
   /**
    * Registers synchronization for a switch capability between Homey and the device.
@@ -32,9 +137,9 @@ export class KonnectedDevice extends Homey.Device {
     });
 
     // Listen for changes from device
-    this.api.on(sw, async (value: boolean) => {
+    this.bindApi(() => this.api.on(sw, async (value: boolean) => {
       await this.setCapabilityValue(capability, value);
-    });
+    }));
   }
 
   /**
@@ -46,14 +151,14 @@ export class KonnectedDevice extends Homey.Device {
    * @param {(newValue: T) => void | Promise<void>} listener - The listener function to handle the new value.
    * @returns {void}
    */
-  protected registerCustomSync<T extends string | number | boolean | object>(capability: string, event: Konnected.Events, listener: (newValue: T) => void | Promise<void>): void {
+  protected registerCustomSync<T extends string | number | boolean | object>(capability: string, event: ValueEvents, listener: (newValue: T) => void | Promise<void>): void {
     if (!this.hasCapability(capability)) {
       return;
     }
 
-    this.api.on(event, async (value: string | number | boolean | object) => {
+    this.bindApi(() => this.api.on(event, async (value: string | number | boolean | object) => {
       await this.setCapabilityValue(capability, value);
-    });
+    }));
 
     this.registerCapabilityListener(capability, listener);
   }
@@ -86,9 +191,9 @@ export class KonnectedDevice extends Homey.Device {
       return;
     }
 
-    this.api.on(alarm, async (value: boolean) => {
+    this.bindApi(() => this.api.on(alarm, async (value: boolean) => {
       await this.setCapabilityValue(capability, invert ? !value : value);
-    });
+    }));
   }
 
   /**
@@ -101,14 +206,14 @@ export class KonnectedDevice extends Homey.Device {
    * This method checks if the device has the specified capability before registering the event listener.
    * When the event is triggered, the capability value is updated asynchronously.
    */
-  protected registerMeasureListener(capability: string, event: Konnected.Events): void {
+  protected registerMeasureListener(capability: string, event: ValueEvents): void {
     if (!this.hasCapability(capability)) {
       return;
     }
 
-    this.api.on(event, async (value: number | string | boolean | object) => {
+    this.bindApi(() => this.api.on(event, async (value: number | string | boolean | object) => {
       await this.setCapabilityValue(capability, value);
-    });
+    }));
   }
 
   /**
@@ -120,33 +225,32 @@ export class KonnectedDevice extends Homey.Device {
    * @returns {Promise<string|void>} return a custom message that will be displayed
    */
   async onSettings({
-    oldSettings,
-    newSettings,
     changedKeys,
   }: {
     oldSettings: { [key: string]: boolean | string | number | undefined | null };
     newSettings: { [key: string]: boolean | string | number | undefined | null };
     changedKeys: string[];
   }): Promise<string | void> {
-    if (changedKeys.includes('username') || changedKeys.includes('password')) {
-      this.api.disconnect();
-
-      await this.setUnavailable(this.app.locale.DEVICE.SETTINGS_UPDATED);
-      this.api.username = newSettings.username as string;
-      this.api.password = newSettings.password as string;
-
-      this.api.connect().then(async () => {
-        await this.setAvailable();
-      }).catch(async (error: Error) => {
-        await this.setUnavailable(error.message);
-      });
+    if (!['api_encryption_key', 'username', 'password'].some((key) => changedKeys.includes(key))) {
+      return;
     }
+    await this.setUnavailable(this.app.locale.DEVICE.SETTINGS_UPDATED);
+    // Settings are stored after onSettings resolves, so reconnect once they are saved.
+    this.homey.setTimeout(() => {
+      this.reconnect().catch(async (error: Error) => {
+        this.log('Reconnect with the new settings failed:', error?.message);
+        await this.setUnavailable(this.reason(error));
+        this.scheduleReconnect();
+      });
+    }, 500);
   }
 
   /**
    * onDeleted is called when the user deleted the device.
    */
   async onDeleted() {
+    if (this.reconnectTimer) this.homey.clearTimeout(this.reconnectTimer);
+    if (this.lostTimer) this.homey.clearTimeout(this.lostTimer);
     if (this.api) {
       this.api.disconnect();
     }
@@ -163,34 +267,81 @@ export class KonnectedDevice extends Homey.Device {
   }
 
   async onDiscoveryLastSeenChanged(discoveryResult: Homey.DiscoveryResult): Promise<void> {
+    if (this.api.connected) return; // seen again while connected: nothing to do
     await this.setUnavailable(this.app.locale.DEVICE.LAST_SEEN_CHANGED);
     await this.connect(discoveryResult);
   }
 
-  async connect(discoveryResult: Homey.DiscoveryResult): Promise<void> {
-    if (discoveryResult.id !== this.getData().id) {
-      this.log('Discovery result does not match device id, ignoring.');
-      return;
+  async connect(discoveryResult?: Homey.DiscoveryResult): Promise<void> {
+    let details: { address: string, port: number, id: string };
+    
+    if (discoveryResult) {
+      // Discovery-based connection
+      if (discoveryResult.id !== this.getData().id) {
+        this.log('Discovery result does not match device id, ignoring.');
+        return;
+      }
+      details = discoveryResult as unknown as { address: string, port: number, id: string };
+    } else {
+      // Manual connection using stored device data
+      const deviceData = this.getData();
+      details = {
+        address: deviceData.address,
+        port: deviceData.port,
+        id: deviceData.id
+      };
     }
 
-    const details: { address: string, port: number, id: string } = discoveryResult as unknown as { address: string, port: number, id: string };
     this.log('Connecting:', { ipAddress: details.address, port: details.port, id: details.id });
 
-    await this.api.connect({
-      ipAddress: details.address,
-      port: details.port,
-      username: this.getSetting('username'),
-      password: this.getSetting('password'),
-    }).catch(async (error) => {
-      if (error instanceof Konnected.Errors.UnauthorizedError) {
-        throw new Error(this.app.locale.UNAUTHORISED);
-      }
-
+    await this.connectTransport({ ipAddress: details.address, port: Number(details.port) || 80 }).catch(async (error) => {
+      this.scheduleReconnect();
+      await this.setUnavailable(this.reason(error));
       throw error;
     });
 
     this.log('Connected:', { ipAddress: details.address, port: details.port, id: details.id });
+    
     await this.setAvailable();
+  }
+
+  /**
+   * Connect to manually configured device on initialization
+   */
+  async connectManual(): Promise<void> {
+    await this.connect();
+  }
+
+  /**
+   * Trigger manual device connection by simulating discovery
+   */
+  async triggerManualConnection(): Promise<void> {
+    const deviceData = this.getData();
+    if (deviceData.id.startsWith('manual_')) {
+      this.log('Triggering manual device connection...');
+      // Simulate discovery result for manual device
+      const mockDiscoveryResult = {
+        id: deviceData.id,
+        address: deviceData.address,
+        port: deviceData.port,
+        lastSeen: new Date(),
+        host: deviceData.address,
+        name: `manual_${deviceData.address}`,
+        fullname: `manual_${deviceData.address}._tcp.local`,
+        txt: {
+          friendly_name: this.getName(),
+          mac: deviceData.id.replace('manual_', ''),
+          platform: 'manual',
+          project_name: 'konnected.garage-door-gdov2-q',
+        }
+      };
+      
+      try {
+        await this.connect(mockDiscoveryResult as any);
+      } catch (error) {
+        this.log('Manual device connection failed:', error);
+      }
+    }
   }
 
 }

@@ -20,7 +20,6 @@ export interface DiscoveryResult extends DiscoveryResultMDNSSD {
     network: string;
     project_name: string;
     project_version: string;
-    web_api: string;
   }
 }
 

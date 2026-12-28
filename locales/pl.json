@@ -1,9 +1,38 @@
 {
   "device": {
-    "settingsUpdated": "Zaktualizowano ustawienia, ponowne łączenie...",
+    "settingsUpdated": "Ustawienia zaktualizowane, ponowne łączenie...",
     "found": "Urządzenie znalezione, łączenie...",
-    "addressChanged": "Zmieniono adres urządzenia, ponowne łączenie...",
-    "lastSeenChanged": "Urządzenie nie jest już dostępne, ponowne łączenie..."
+    "addressChanged": "Adres urządzenia zmieniony, ponowne łączenie...",
+    "lastSeenChanged": "Urządzenie nie jest już dostępne, ponowne łączenie...",
+    "unreachable": "GDO blaQ jest nieosiągalny. Ponowna próba co minutę."
   },
-  "unauthorised": "Nieautoryzowany. Sprawdź swoją nazwę użytkownika i hasło"
+  "unauthorised": "Nieautoryzowany. Sprawdź swoją nazwę użytkownika i hasło",
+  "discovery_method": {
+    "title": "Wybierz metodę wykrywania",
+    "auto": {
+      "title": "Automatyczne wykrywanie",
+      "description": "Automatycznie znajdź urządzenia blaQ w swojej sieci za pomocą wykrywania mDNS. To jest zalecana metoda."
+    },
+    "manual": {
+      "title": "Ręczny adres IP",
+      "description": "Wprowadź ręcznie adres IP i port swojego urządzenia blaQ. Użyj tego, jeśli automatyczne wykrywanie nie działa."
+    },
+    "continue": "Kontynuuj"
+  },
+  "manual_ip": {
+    "title": "Wprowadź szczegóły urządzenia",
+    "back": "← Powrót do metody wykrywania",
+    "ip_label": "Adres IP",
+    "ip_help": "Wprowadź adres IP swojego urządzenia blaQ w sieci lokalnej",
+    "port_label": "Port",
+    "port_help": "Numer portu (zwykle 80 dla HTTP)",
+    "name_label": "Nazwa urządzenia (opcjonalnie)",
+    "name_help": "Niestandardowa nazwa dla tego urządzenia (zostanie wykryta automatycznie, jeśli pozostanie pusta)",
+    "example_title": "Przykład:",
+    "continue": "Testuj połączenie"
+  },
+  "firmware": {
+    "notKnown": "nieznana",
+    "available": "**__name__**: dostępne jest oprogramowanie GDO blaQ __latest__ (zainstalowane: __installed__)."
+  }
 }

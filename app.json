@@ -1,25 +1,25 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
-  "id": "io.konnected.blaq",
-  "version": "1.0.3",
+  "id": "re.bluco.gdoblaq",
+  "version": "1.3.0",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
     "local"
   ],
   "name": {
-    "en": "Konnected",
-    "nl": "Konnected",
-    "de": "Konnected",
-    "fr": "Konnected",
-    "it": "Konnected",
-    "sv": "Konnected",
-    "no": "Konnected",
-    "es": "Konnected",
-    "da": "Konnected",
-    "ru": "Konnected",
-    "pl": "Konnected",
-    "ko": "Konnected"
+    "en": "GDO blaQ",
+    "nl": "GDO blaQ",
+    "de": "GDO blaQ",
+    "fr": "GDO blaQ",
+    "it": "GDO blaQ",
+    "sv": "GDO blaQ",
+    "no": "GDO blaQ",
+    "es": "GDO blaQ",
+    "da": "GDO blaQ",
+    "ru": "GDO blaQ",
+    "pl": "GDO blaQ",
+    "ko": "GDO blaQ"
   },
   "description": {
     "en": "Control your garage door the smart way",
@@ -44,20 +44,103 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "author": {
-    "name": "Tim Bellette",
-    "email": "tim-bellette@users.noreply.github.com"
-  },
-  "contributing": {
-    "donate": {
-      "githubSponsors": {
-        "username": "tim-bellette"
-      }
-    }
+    "name": "CyB0rgg",
+    "email": "dev@bluco.re"
   },
   "bugs": {
-    "url": "https://github.com/tim-bellette/io.konnected.blaq/issues"
+    "url": "https://github.com/CyB0rgg/re.bluco.gdoblaq/issues"
   },
-  "source": "https://github.com/tim-bellette/io.konnected.blaq",
+  "source": "https://github.com/CyB0rgg/re.bluco.gdoblaq",
+  "contributors": {
+    "developers": [
+      {
+        "name": "Tim Bellette (original io.konnected.blaq app)",
+        "email": "tim-bellette@users.noreply.github.com"
+      }
+    ]
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "firmware_update_available",
+        "title": {
+          "en": "A firmware update is available",
+          "nl": "Er is een firmware-update beschikbaar",
+          "de": "Ein Firmware-Update ist verfügbar",
+          "fr": "Une mise à jour du micrologiciel est disponible",
+          "it": "È disponibile un aggiornamento firmware",
+          "sv": "En firmwareuppdatering är tillgänglig",
+          "no": "En fastvareoppdatering er tilgjengelig",
+          "es": "Hay una actualización de firmware disponible",
+          "da": "En firmwareopdatering er tilgængelig",
+          "ru": "Доступно обновление прошивки",
+          "pl": "Dostępna jest aktualizacja oprogramowania",
+          "ko": "펌웨어 업데이트가 있습니다"
+        },
+        "hint": {
+          "en": "Konnected has published a newer version for this GDO blaQ. Starts once per new version.",
+          "nl": "Konnected heeft een nieuwere versie voor deze GDO blaQ uitgebracht. Start één keer per nieuwe versie.",
+          "de": "Konnected hat eine neuere Version für diesen GDO blaQ veröffentlicht. Startet einmal pro neuer Version.",
+          "fr": "Konnected a publié une version plus récente pour ce GDO blaQ. Se déclenche une fois par nouvelle version.",
+          "it": "Konnected ha pubblicato una versione più recente per questo GDO blaQ. Si avvia una volta per ogni nuova versione.",
+          "sv": "Konnected har släppt en nyare version för denna GDO blaQ. Startar en gång per ny version.",
+          "no": "Konnected har gitt ut en nyere versjon for denne GDO blaQ. Starter én gang per ny versjon.",
+          "es": "Konnected ha publicado una versión más reciente para este GDO blaQ. Se inicia una vez por versión nueva.",
+          "da": "Konnected har udgivet en nyere version til denne GDO blaQ. Starter én gang pr. ny version.",
+          "ru": "Konnected выпустила новую версию для этого GDO blaQ. Срабатывает один раз для каждой новой версии.",
+          "pl": "Konnected wydał nowszą wersję dla tego GDO blaQ. Uruchamia się raz dla każdej nowej wersji.",
+          "ko": "Konnected에서 이 GDO blaQ의 새 버전을 공개했습니다. 새 버전마다 한 번 시작됩니다."
+        },
+        "tokens": [
+          {
+            "name": "installed",
+            "type": "string",
+            "title": {
+              "en": "Installed version",
+              "nl": "Geïnstalleerde versie",
+              "de": "Installierte Version",
+              "fr": "Version installée",
+              "it": "Versione installata",
+              "sv": "Installerad version",
+              "no": "Installert versjon",
+              "es": "Versión instalada",
+              "da": "Installeret version",
+              "ru": "Установленная версия",
+              "pl": "Zainstalowana wersja",
+              "ko": "설치된 버전"
+            },
+            "example": "1.7.1"
+          },
+          {
+            "name": "latest",
+            "type": "string",
+            "title": {
+              "en": "Latest version",
+              "nl": "Nieuwste versie",
+              "de": "Neueste Version",
+              "fr": "Dernière version",
+              "it": "Ultima versione",
+              "sv": "Senaste version",
+              "no": "Nyeste versjon",
+              "es": "Última versión",
+              "da": "Nyeste version",
+              "ru": "Последняя версия",
+              "pl": "Najnowsza wersja",
+              "ko": "최신 버전"
+            },
+            "example": "1.7.2"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=blaq"
+          }
+        ]
+      }
+    ]
+  },
   "drivers": [
     {
       "name": {
@@ -87,19 +170,32 @@
         "button.re_sync",
         "button.reset_door_timings",
         "button.restart",
-        "button.factory_reset",
         "windowcoverings_set",
         "locked.remote",
         "alarm_motion",
         "alarm_generic.obstruction",
         "alarm_running.motor",
-        "alarm_generic.not_synced",
-        "alarm_contact.wall_button",
+        "gdo_synced",
+        "alarm_generic.wall_button",
         "gdo_security_protocol"
       ],
       "capabilitiesOptions": {
         "onoff": {
-          "uiComponent": null
+          "uiComponent": null,
+          "title": {
+            "en": "Door open",
+            "nl": "Deur open",
+            "de": "Tor offen",
+            "fr": "Porte ouverte",
+            "it": "Porta aperta",
+            "sv": "Port öppen",
+            "no": "Port åpen",
+            "es": "Puerta abierta",
+            "da": "Port åben",
+            "ru": "Ворота открыты",
+            "pl": "Brama otwarta",
+            "ko": "문 열림"
+          }
         },
         "onoff.toggle_only": {
           "title": {
@@ -115,7 +211,8 @@
             "ru": "Только переключение",
             "pl": "Tylko przełączanie",
             "ko": "토글만"
-          }
+          },
+          "uiComponent": null
         },
         "onoff.light": {
           "title": {
@@ -135,19 +232,20 @@
         },
         "onoff.learn": {
           "title": {
-            "en": "Learn",
-            "nl": "Leren",
-            "de": "Lernen",
-            "fr": "Apprendre",
-            "it": "Imparare",
-            "sv": "Lära",
-            "no": "Lære",
-            "es": "Aprender",
-            "da": "Lære",
-            "ru": "Изучить",
-            "pl": "Nauczyć się",
-            "ko": "학습"
-          }
+            "en": "Learn remote",
+            "nl": "Afstandsbediening leren",
+            "de": "Fernbedienung anlernen",
+            "fr": "Apprendre une télécommande",
+            "it": "Apprendi telecomando",
+            "sv": "Lär in fjärrkontroll",
+            "no": "Lær fjernkontroll",
+            "es": "Aprender mando",
+            "da": "Lær fjernbetjening",
+            "ru": "Привязать пульт",
+            "pl": "Naucz pilota",
+            "ko": "리모컨 학습"
+          },
+          "uiComponent": null
         },
         "button.play_sound": {
           "title": {
@@ -167,18 +265,18 @@
         },
         "button.pre_close_warning": {
           "title": {
-            "en": "Pre Close Warning",
-            "nl": "Voorafgaande sluitwaarschuwing",
-            "de": "Vor dem Schließen Warnung",
+            "en": "Pre-close warning",
+            "nl": "Waarschuwing voor sluiten",
+            "de": "Warnung vor dem Schließen",
             "fr": "Avertissement avant fermeture",
-            "it": "Avviso pre chiusura",
+            "it": "Avviso prima della chiusura",
             "sv": "Varning före stängning",
-            "no": "Forvarsel før lukking",
-            "es": "Advertencia antes de cerrar",
+            "no": "Varsel før lukking",
+            "es": "Aviso antes de cerrar",
             "da": "Advarsel før lukning",
-            "ru": "Предварительное предупреждение закрытия",
+            "ru": "Предупреждение перед закрытием",
             "pl": "Ostrzeżenie przed zamknięciem",
-            "ko": "닫기 전 경고"
+            "ko": "닫힘 전 경고"
           }
         },
         "button.re_sync": {
@@ -232,53 +330,36 @@
           },
           "maintenanceAction": true
         },
-        "button.factory_reset": {
-          "title": {
-            "en": "Factory Reset",
-            "nl": "Fabrieksinstellingen herstellen",
-            "de": "Werkseinstellungen zurücksetzen",
-            "fr": "Réinitialisation d'usine",
-            "it": "Ripristino delle impostazioni di fabbrica",
-            "sv": "Återställ fabriksinställningar",
-            "no": "Tilbakestill fabrikkinnstillinger",
-            "es": "Restablecimiento de fábrica",
-            "da": "Nulstil til fabriksindstillinger",
-            "ru": "Сброс до заводских настроек",
-            "pl": "Resetowanie do ustawień fabrycznych",
-            "ko": "공장 초기화"
-          },
-          "maintenanceAction": true
-        },
         "locked.remote": {
           "title": {
-            "en": "Remote Lock",
-            "nl": "Afstandsbediening slot",
-            "de": "Fernverriegelung",
-            "fr": "Verrouillage à distance",
-            "it": "Blocco remoto",
-            "sv": "Fjärrlås",
-            "no": "Fjernlås",
-            "es": "Bloqueo remoto",
-            "da": "Fjernlås",
-            "ru": "Дистанционная блокировка",
-            "pl": "Blokada zdalna",
-            "ko": "원격 잠금"
+            "en": "Remote lockout",
+            "nl": "Afstandsbediening blokkeren",
+            "de": "Fernbedienungssperre",
+            "fr": "Verrouillage des télécommandes",
+            "it": "Blocco telecomandi",
+            "sv": "Fjärrkontrollspärr",
+            "no": "Fjernkontrollsperre",
+            "es": "Bloqueo de mandos",
+            "da": "Fjernbetjeningslås",
+            "ru": "Блокировка пультов",
+            "pl": "Blokada pilotów",
+            "ko": "리모컨 잠금"
           }
         },
         "alarm_generic.obstruction": {
           "title": {
-            "en": "Obstruction",
-            "nl": "Belemmering",
-            "de": "Behinderung",
-            "fr": "Obstruction",
-            "it": "Ostruzione",
-            "sv": "Hinder",
-            "no": "Hindring",
-            "es": "Obstrucción",
-            "da": "Forhindring",
-            "ru": "Препятствие",
-            "pl": "Przeszkoda",
-            "ko": "장애물"
+            "en": "Obstruction detected",
+            "nl": "Obstakel gedetecteerd",
+            "de": "Hindernis erkannt",
+            "fr": "Obstacle détecté",
+            "it": "Ostacolo rilevato",
+            "sv": "Hinder upptäckt",
+            "no": "Hindring oppdaget",
+            "es": "Obstáculo detectado",
+            "da": "Forhindring registreret",
+            "ru": "Обнаружено препятствие",
+            "pl": "Wykryto przeszkodę",
+            "ko": "장애물 감지"
           }
         },
         "alarm_running.motor": {
@@ -297,36 +378,52 @@
             "ko": "모터 작동 중"
           }
         },
-        "alarm_generic.not_synced": {
+        "garagedoor_closed": {
           "title": {
-            "en": "Not Synced",
-            "nl": "Niet gesynchroniseerd",
-            "de": "Nicht synchronisiert",
-            "fr": "Non synchronisé",
-            "it": "Non sincronizzato",
-            "sv": "Inte synkroniserad",
-            "no": "Ikke synkronisert",
-            "es": "No sincronizado",
-            "da": "Ikke synkroniseret",
-            "ru": "Не синхронизировано",
-            "pl": "Niesynchronizowany",
-            "ko": "동기화되지 않음"
+            "en": "Garage door",
+            "nl": "Garagedeur",
+            "de": "Garagentor",
+            "fr": "Porte de garage",
+            "it": "Porta del garage",
+            "sv": "Garageport",
+            "no": "Garasjeport",
+            "es": "Puerta de garaje",
+            "da": "Garageport",
+            "ru": "Гаражные ворота",
+            "pl": "Brama garażowa",
+            "ko": "차고 문"
           }
         },
-        "alarm_contact.wall_button": {
+        "windowcoverings_set": {
           "title": {
-            "en": "Wall Button",
-            "nl": "Wandknop",
-            "de": "Wandknopf",
-            "fr": "Bouton mural",
-            "it": "Pulsante da parete",
-            "sv": "Väggknapp",
-            "no": "Veggbryter",
-            "es": "Botón de pared",
-            "da": "Vægknap",
-            "ru": "Настенная кнопка",
-            "pl": "Przycisk ścienny",
-            "ko": "벽면 버튼"
+            "en": "Door position",
+            "nl": "Deurpositie",
+            "de": "Torposition",
+            "fr": "Position de la porte",
+            "it": "Posizione della porta",
+            "sv": "Portposition",
+            "no": "Portposisjon",
+            "es": "Posición de la puerta",
+            "da": "Portposition",
+            "ru": "Положение ворот",
+            "pl": "Pozycja bramy",
+            "ko": "문 위치"
+          }
+        },
+        "alarm_generic.wall_button": {
+          "title": {
+            "en": "Wall button pressed",
+            "nl": "Wandknop ingedrukt",
+            "de": "Wandtaster gedrückt",
+            "fr": "Bouton mural appuyé",
+            "it": "Pulsante a parete premuto",
+            "sv": "Väggknapp tryckt",
+            "no": "Veggknapp trykket",
+            "es": "Botón de pared pulsado",
+            "da": "Vægknap trykket",
+            "ru": "Настенная кнопка нажата",
+            "pl": "Przycisk ścienny wciśnięty",
+            "ko": "벽 버튼 눌림"
           }
         }
       },
@@ -343,6 +440,9 @@
       },
       "pair": [
         {
+          "id": "discovery_method"
+        },
+        {
           "id": "list_devices",
           "template": "list_devices",
           "options": {
@@ -351,6 +451,9 @@
           "navigation": {
             "next": "loading"
           }
+        },
+        {
+          "id": "manual_ip_input"
         },
         {
           "id": "loading",
@@ -442,6 +545,58 @@
         {
           "type": "group",
           "label": {
+            "en": "ESPHome native API",
+            "nl": "ESPHome native API",
+            "de": "ESPHome Native API",
+            "fr": "API native ESPHome",
+            "it": "API nativa ESPHome",
+            "sv": "ESPHome native API",
+            "no": "ESPHome native API",
+            "es": "API nativa de ESPHome",
+            "da": "ESPHome native API",
+            "ru": "Нативный API ESPHome",
+            "pl": "Natywne API ESPHome",
+            "ko": "ESPHome 네이티브 API"
+          },
+          "children": [
+            {
+              "id": "api_encryption_key",
+              "type": "password",
+              "label": {
+                "en": "API encryption key (optional)",
+                "nl": "API-encryptiesleutel (optioneel)",
+                "de": "API-Verschlüsselungsschlüssel (optional)",
+                "fr": "Clé de chiffrement de l'API (facultatif)",
+                "it": "Chiave di crittografia API (facoltativa)",
+                "sv": "API-krypteringsnyckel (valfritt)",
+                "no": "API-krypteringsnøkkel (valgfritt)",
+                "es": "Clave de cifrado de la API (opcional)",
+                "da": "API-krypteringsnøgle (valgfri)",
+                "ru": "Ключ шифрования API (необязательно)",
+                "pl": "Klucz szyfrowania API (opcjonalnie)",
+                "ko": "API 암호화 키 (선택 사항)"
+              },
+              "value": "",
+              "hint": {
+                "en": "Leave empty unless your GDO blaQ asks for a key. It does once you have adopted it in ESPHome (for example in Home Assistant): copy the key from there. Without a key the app connects unencrypted on your own network, and uses the web server if the native API refuses.",
+                "nl": "Laat leeg, tenzij je GDO blaQ om een sleutel vraagt. Dat gebeurt zodra je hem in ESPHome hebt geadopteerd (bijvoorbeeld in Home Assistant): kopieer de sleutel daaruit. Zonder sleutel verbindt de app onversleuteld binnen je eigen netwerk, en via de webserver als de native API weigert.",
+                "de": "Leer lassen, außer dein GDO blaQ verlangt einen Schlüssel. Das ist der Fall, sobald du ihn in ESPHome übernommen hast (zum Beispiel in Home Assistant): Kopiere den Schlüssel von dort. Ohne Schlüssel verbindet sich die App unverschlüsselt im eigenen Netzwerk und nutzt den Webserver, falls die Native API ablehnt.",
+                "fr": "Laissez vide, sauf si votre GDO blaQ demande une clé. C'est le cas dès que vous l'avez adopté dans ESPHome (par exemple dans Home Assistant) : copiez la clé depuis là. Sans clé, l'application se connecte sans chiffrement sur votre propre réseau, et utilise le serveur web si l'API native refuse.",
+                "it": "Lascia vuoto, a meno che il GDO blaQ non richieda una chiave. Succede quando lo hai adottato in ESPHome (per esempio in Home Assistant): copia la chiave da lì. Senza chiave l'app si collega senza crittografia nella tua rete e usa il server web se l'API nativa rifiuta.",
+                "sv": "Lämna tomt om inte din GDO blaQ kräver en nyckel. Det gör den när du har lagt till den i ESPHome (till exempel i Home Assistant): kopiera nyckeln därifrån. Utan nyckel ansluter appen okrypterat i ditt eget nätverk och använder webbservern om native API nekar.",
+                "no": "La stå tomt med mindre din GDO blaQ krever en nøkkel. Det gjør den når du har lagt den til i ESPHome (for eksempel i Home Assistant): kopier nøkkelen derfra. Uten nøkkel kobler appen til ukryptert på ditt eget nettverk, og bruker webserveren hvis native API avviser.",
+                "es": "Déjalo vacío salvo que tu GDO blaQ pida una clave. Lo hace cuando lo has adoptado en ESPHome (por ejemplo, en Home Assistant): copia la clave de ahí. Sin clave, la app se conecta sin cifrar dentro de tu red y usa el servidor web si la API nativa la rechaza.",
+                "da": "Lad stå tomt, medmindre din GDO blaQ kræver en nøgle. Det gør den, når du har tilføjet den i ESPHome (for eksempel i Home Assistant): kopiér nøglen derfra. Uden nøgle forbinder appen ukrypteret på dit eget netværk og bruger webserveren, hvis native API afviser.",
+                "ru": "Оставьте пустым, если GDO blaQ не требует ключ. Он требуется, если вы добавили устройство в ESPHome (например, в Home Assistant): скопируйте ключ оттуда. Без ключа приложение подключается без шифрования в вашей сети, а при отказе нативного API использует веб-сервер.",
+                "pl": "Pozostaw puste, chyba że GDO blaQ wymaga klucza. Dzieje się tak, gdy dodasz go do ESPHome (na przykład w Home Assistant): skopiuj klucz stamtąd. Bez klucza aplikacja łączy się bez szyfrowania w Twojej sieci, a gdy natywne API odmówi, używa serwera WWW.",
+                "ko": "GDO blaQ가 키를 요구하지 않으면 비워 두세요. ESPHome(예: Home Assistant)에 기기를 등록한 경우 필요하며, 그곳에서 키를 복사하세요. 키가 없으면 앱은 내부 네트워크에서 암호화 없이 연결하고, 네이티브 API가 거부하면 웹 서버를 사용합니다."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
             "en": "Local Web API Details",
             "nl": "Lokale Web API Details",
             "de": "Details zur lokalen Web-API",
@@ -473,11 +628,11 @@
                 "pl": "Nazwa użytkownika",
                 "ko": "사용자 이름"
               },
-              "value:": ""
+              "value": ""
             },
             {
               "id": "password",
-              "type": "text",
+              "type": "password",
               "label": {
                 "en": "Password",
                 "nl": "Wachtwoord",
@@ -493,6 +648,91 @@
                 "ko": "비밀번호"
               },
               "value": ""
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Firmware",
+            "nl": "Firmware",
+            "de": "Firmware",
+            "fr": "Micrologiciel",
+            "it": "Firmware",
+            "sv": "Firmware",
+            "no": "Fastvare",
+            "es": "Firmware",
+            "da": "Firmware",
+            "ru": "Прошивка",
+            "pl": "Oprogramowanie układowe",
+            "ko": "펌웨어"
+          },
+          "children": [
+            {
+              "id": "firmware_installed",
+              "type": "label",
+              "label": {
+                "en": "Installed",
+                "nl": "Geïnstalleerd",
+                "de": "Installiert",
+                "fr": "Installé",
+                "it": "Installato",
+                "sv": "Installerad",
+                "no": "Installert",
+                "es": "Instalado",
+                "da": "Installeret",
+                "ru": "Установлена",
+                "pl": "Zainstalowane",
+                "ko": "설치됨"
+              },
+              "value": "",
+              "hint": {
+                "en": "What the GDO blaQ reports about itself.",
+                "nl": "Wat de GDO blaQ zelf doorgeeft.",
+                "de": "Was der GDO blaQ selbst meldet.",
+                "fr": "Ce que le GDO blaQ indique lui-même.",
+                "it": "Quanto comunicato dal GDO blaQ stesso.",
+                "sv": "Vad GDO blaQ själv rapporterar.",
+                "no": "Det GDO blaQ selv rapporterer.",
+                "es": "Lo que indica el propio GDO blaQ.",
+                "da": "Hvad GDO blaQ selv oplyser.",
+                "ru": "По данным самого GDO blaQ.",
+                "pl": "Według danych podanych przez GDO blaQ.",
+                "ko": "GDO blaQ가 직접 알려 주는 버전입니다."
+              }
+            },
+            {
+              "id": "firmware_latest",
+              "type": "label",
+              "label": {
+                "en": "Latest from Konnected",
+                "nl": "Nieuwste van Konnected",
+                "de": "Neueste von Konnected",
+                "fr": "Dernière version de Konnected",
+                "it": "Ultima di Konnected",
+                "sv": "Senaste från Konnected",
+                "no": "Nyeste fra Konnected",
+                "es": "Última de Konnected",
+                "da": "Nyeste fra Konnected",
+                "ru": "Последняя от Konnected",
+                "pl": "Najnowsze od Konnected",
+                "ko": "Konnected 최신 버전"
+              },
+              "value": "",
+              "hint": {
+                "en": "Newest release for this model, checked when the app connects and once a day. Homey only tells you about it and does not install it.",
+                "nl": "Nieuwste versie voor dit model, gecontroleerd bij het verbinden en eens per dag. Homey meldt het alleen en installeert niets.",
+                "de": "Neueste Version für dieses Modell, geprüft beim Verbinden und einmal täglich. Homey informiert nur und installiert nichts.",
+                "fr": "Dernière version pour ce modèle, vérifiée à la connexion et une fois par jour. Homey vous informe seulement et n'installe rien.",
+                "it": "Versione più recente per questo modello, controllata alla connessione e una volta al giorno. Homey avvisa soltanto e non installa nulla.",
+                "sv": "Senaste versionen för den här modellen, kontrolleras vid anslutning och en gång om dagen. Homey meddelar bara och installerar inget.",
+                "no": "Nyeste versjon for denne modellen, sjekkes ved tilkobling og én gang om dagen. Homey varsler bare og installerer ikke noe.",
+                "es": "Versión más reciente para este modelo, se comprueba al conectar y una vez al día. Homey solo avisa y no instala nada.",
+                "da": "Nyeste version til denne model, tjekkes ved forbindelse og én gang om dagen. Homey giver kun besked og installerer intet.",
+                "ru": "Последняя версия для этой модели; проверяется при подключении и раз в день. Homey только сообщает о ней и ничего не устанавливает.",
+                "pl": "Najnowsza wersja dla tego modelu, sprawdzana przy połączeniu i raz dziennie. Homey tylko informuje i niczego nie instaluje.",
+                "ko": "이 모델의 최신 버전으로, 연결할 때와 하루에 한 번 확인합니다. Homey는 알려 주기만 하고 설치하지는 않습니다."
+              }
             }
           ]
         }
@@ -589,6 +829,70 @@
           }
         }
       ]
+    },
+    "gdo_synced": {
+      "type": "boolean",
+      "title": {
+        "en": "Synced",
+        "nl": "Gesynchroniseerd",
+        "de": "Synchronisiert",
+        "fr": "Synchronisé",
+        "it": "Sincronizzato",
+        "sv": "Synkroniserad",
+        "no": "Synkronisert",
+        "es": "Sincronizado",
+        "da": "Synkroniseret",
+        "ru": "Синхронизировано",
+        "pl": "Zsynchronizowano",
+        "ko": "동기화됨"
+      },
+      "desc": {
+        "en": "Whether the opener and the GDO blaQ share the same rolling code",
+        "nl": "Of de opener en de GDO blaQ dezelfde rolling code gebruiken",
+        "de": "Ob Antrieb und GDO blaQ denselben Rolling Code verwenden",
+        "fr": "Indique si la motorisation et le GDO blaQ partagent le même code tournant",
+        "it": "Indica se il motore e il GDO blaQ condividono lo stesso rolling code",
+        "sv": "Om öppnaren och GDO blaQ delar samma rullande kod",
+        "no": "Om åpneren og GDO blaQ deler samme rullerende kode",
+        "es": "Indica si el motor y el GDO blaQ comparten el mismo código variable",
+        "da": "Om åbneren og GDO blaQ deler samme rullende kode",
+        "ru": "Совпадает ли плавающий код привода и GDO blaQ",
+        "pl": "Czy napęd i GDO blaQ używają tego samego kodu zmiennego",
+        "ko": "개폐기와 GDO blaQ의 롤링 코드 일치 여부"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Synced",
+        "nl": "Gesynchroniseerd",
+        "de": "Synchronisiert",
+        "fr": "Synchronisé",
+        "it": "Sincronizzato",
+        "sv": "Synkroniserad",
+        "no": "Synkronisert",
+        "es": "Sincronizado",
+        "da": "Synkroniseret",
+        "ru": "Синхронизировано",
+        "pl": "Zsynchronizowano",
+        "ko": "동기화됨"
+      },
+      "insightsTitleFalse": {
+        "en": "Not synced",
+        "nl": "Niet gesynchroniseerd",
+        "de": "Nicht synchronisiert",
+        "fr": "Non synchronisé",
+        "it": "Non sincronizzato",
+        "sv": "Inte synkroniserad",
+        "no": "Ikke synkronisert",
+        "es": "No sincronizado",
+        "da": "Ikke synkroniseret",
+        "ru": "Не синхронизировано",
+        "pl": "Niezsynchronizowano",
+        "ko": "동기화 안 됨"
+      },
+      "icon": "/assets/icon.svg"
     }
   },
   "discovery": {
@@ -604,15 +908,8 @@
           {
             "field": "txt.project_name",
             "match": {
-              "type": "string",
-              "value": "konnected.garage-door"
-            }
-          },
-          {
-            "field": "txt.web_api",
-            "match": {
-              "type": "string",
-              "value": "true"
+              "type": "regex",
+              "value": "^konnected\\.garage-door-gdov2-q$"
             }
           }
         ]
