@@ -27,6 +27,8 @@ export class KonnectedDevice extends Homey.Device {
   private reconnectTimer: NodeJS.Timeout | null = null;
   private lostTimer: NodeJS.Timeout | null = null;
   private startTimer: NodeJS.Timeout | null = null;
+  private preferredTimer: NodeJS.Timeout | null = null;
+  private attempt: { target: string, done: Promise<void> } | null = null;
 
   /**
    * Transports to try, in order. With an API encryption key only the native API is used: a wrong key must
@@ -50,18 +52,47 @@ export class KonnectedDevice extends Homey.Device {
     }
   }
 
-  /** Connects over the first transport that answers. */
+  /**
+   * Connects over the first transport that answers, one attempt at a time. A device that restarts is discovered
+   * several times in a row; overlapping attempts would replace each other's transport and end on the fallback.
+   */
   protected async connectTransport(details: { ipAddress: string, port: number }): Promise<void> {
     const options = {
       ...details,
       username: this.getSetting('username') || '',
       password: this.getSetting('password') || '',
     };
+    const target = JSON.stringify([options, this.getSetting('api_encryption_key') || '']);
+    if (this.attempt?.target === target) {
+      await this.attempt.done;
+      return;
+    }
+
+    const previous = this.attempt?.done;
+    const attempt = {
+      target,
+      done: (async () => {
+        await previous?.catch(() => undefined);
+        await this.tryTransports(options);
+      })(),
+    };
+    this.attempt = attempt;
+    try {
+      await attempt.done;
+    } finally {
+      if (this.attempt === attempt) this.attempt = null;
+    }
+  }
+
+  private async tryTransports(options: { ipAddress: string, port: number, username: string, password: string }): Promise<void> {
+    if (this.preferredTimer) this.homey.clearTimeout(this.preferredTimer);
+    this.preferredTimer = null;
     let lastError: Error = new Error('No connection');
-    for (const api of this.createApis()) {
+    for (const [index, api] of this.createApis().entries()) {
       this.useApi(api);
       try {
         await api.connect(options);
+        if (index > 0) this.schedulePreferredTransport(options);
         return;
       } catch (error) {
         lastError = error as Error;
@@ -70,6 +101,27 @@ export class KonnectedDevice extends Homey.Device {
       }
     }
     throw lastError;
+  }
+
+  /**
+   * On the fallback, tries the preferred transport again every few minutes: Konnected's firmware restarts
+   * after 15 minutes without a native API client. The fallback stays in use until the other one answers.
+   */
+  private schedulePreferredTransport(options: { ipAddress: string, port: number, username: string, password: string }): void {
+    this.preferredTimer = this.homey.setTimeout(async () => {
+      this.preferredTimer = null;
+      const [probe] = this.createApis();
+      probe.on(Konnected.Events.Error, () => undefined);
+      try {
+        await probe.connect(options);
+        probe.disconnect();
+        await this.reconnect();
+      } catch (error) {
+        probe.disconnect();
+        this.log('Staying on the fallback connection:', (error as Error)?.message);
+        if (!this.preferredTimer && !this.attempt && this.api.connected) this.schedulePreferredTransport(options);
+      }
+    }, 5 * 60 * 1000);
   }
 
   /** Reconnects with the current settings, at the address used last. */
@@ -264,6 +316,7 @@ export class KonnectedDevice extends Homey.Device {
    */
   async onDeleted() {
     if (this.startTimer) this.homey.clearTimeout(this.startTimer);
+    if (this.preferredTimer) this.homey.clearTimeout(this.preferredTimer);
     if (this.reconnectTimer) this.homey.clearTimeout(this.reconnectTimer);
     if (this.lostTimer) this.homey.clearTimeout(this.lostTimer);
     if (this.api) {

@@ -112,3 +112,80 @@ test('leaves a connection made by discovery alone', async () => {
   await new Promise((resolve) => setImmediate(resolve));
   assert.deepEqual(log, ['native']);
 });
+
+/** Like the real native transport: dropped halfway, its connect only fails later, on its timeout. */
+const slowNative = (log) => {
+  const api = fakeApi('native', true, log);
+  api.connect = () => new Promise((resolve, reject) => {
+    log.push('native');
+    api.finish = () => { if (!api.dropped) { api.up = true; resolve(); } };
+    api.expire = () => { if (!api.up) reject(new Error('No answer')); };
+  });
+  api.disconnect = () => { api.dropped = true; api.up = false; };
+  return api;
+};
+const settle = () => new Promise((resolve) => { setImmediate(resolve); });
+
+test('seen twice while connecting: one attempt, and it stays on the native API', async () => {
+  const log = [];
+  const natives = [];
+  const d = device([]);
+  d.createApis = () => {
+    const native = slowNative(log);
+    natives.push(native);
+    return [native, fakeApi('web', true, log)];
+  };
+  const both = [d.connect(), d.connect()];
+  await settle();
+  natives.forEach((api) => api.finish());
+  await settle();
+  natives.forEach((api) => api.expire());
+  await Promise.all(both);
+  assert.equal(natives.includes(d.api), true, `ended on the fallback: ${log}`);
+  assert.equal(d.api.connected, true);
+  assert.deepEqual(log, ['native']);
+});
+
+test('goes back from the web server to the native API once that answers', async () => {
+  const log = [];
+  let nativeWorks = false;
+  const d = device([]);
+  d.createApis = () => [fakeApi('native', nativeWorks, log), fakeApi('web', true, log)];
+  await d.connect();
+  const web = d.api;
+  assert.equal(d.timers.length, 1);
+
+  await d.timers.shift().fn();
+  assert.equal(d.api, web, 'the fallback stays while the native API refuses');
+  assert.equal(web.connected, true);
+  assert.equal(d.timers.length, 1);
+
+  nativeWorks = true;
+  await d.timers.shift().fn();
+  assert.notEqual(d.api, web);
+  assert.equal(d.api.connected, true);
+  assert.equal(web.connected, false);
+  assert.equal(log.at(-1), 'native');
+  assert.equal(d.timers.length, 0);
+});
+
+test('changed settings get an attempt of their own, after the running one', async () => {
+  const log = [];
+  const natives = [];
+  const d = device([]);
+  d.createApis = () => { const native = slowNative(log); natives.push(native); return [native]; };
+  const first = d.connect();
+  await settle();
+  d.settings.api_encryption_key = 'new';
+  const second = d.connect();
+  await settle();
+  assert.equal(natives.length, 1);
+  natives[0].finish();
+  await first;
+  await settle();
+  assert.equal(natives.length, 2);
+  natives[1].finish();
+  await second;
+  assert.equal(d.api, natives[1]);
+  assert.equal(d.api.connected, true);
+});
