@@ -91,3 +91,24 @@ test('a lost connection shows after a minute, a short one does not', async () =>
   api.up = true; api.emit('connected');
   assert.equal(d.states.at(-1), 'available');
 });
+
+test('connects to the known address when discovery stays silent after a start', async () => {
+  const log = [];
+  const d = device([fakeApi('native', true, log)]);
+  d.connectWithoutDiscovery();
+  assert.equal(d.timers.length, 1);
+  await d.timers[0].fn();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(log, ['native']);
+  assert.deepEqual(d.states, ['available']);
+});
+
+test('leaves a connection made by discovery alone', async () => {
+  const log = [];
+  const d = device([fakeApi('native', true, log)]);
+  d.connectWithoutDiscovery();
+  await d.connect();
+  await d.timers[0].fn();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(log, ['native']);
+});

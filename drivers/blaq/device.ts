@@ -60,6 +60,8 @@ class Device extends KonnectedDevice {
           this.log('Failed to trigger manual connection:', error);
         }
       }, 2000);
+    } else {
+      this.connectWithoutDiscovery();
     }
 
     // Garage Door

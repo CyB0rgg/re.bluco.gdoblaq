@@ -26,6 +26,7 @@ export class KonnectedDevice extends Homey.Device {
 
   private reconnectTimer: NodeJS.Timeout | null = null;
   private lostTimer: NodeJS.Timeout | null = null;
+  private startTimer: NodeJS.Timeout | null = null;
 
   /**
    * Transports to try, in order. With an API encryption key only the native API is used: a wrong key must
@@ -95,6 +96,19 @@ export class KonnectedDevice extends Homey.Device {
         this.scheduleReconnect();
       });
     }, 60 * 1000);
+  }
+
+  /**
+   * Connects to the address known from pairing when discovery has not found the device soon after the app
+   * started. Homey can take many minutes to report a device again after an app update or a reboot.
+   */
+  protected connectWithoutDiscovery(delayMs: number = 10 * 1000): void {
+    if (!this.getData().address) return;
+    this.startTimer = this.homey.setTimeout(() => {
+      this.startTimer = null;
+      if (this.api.connected) return;
+      this.connect().catch((error: Error) => this.log('Not reachable at the known address:', error?.message));
+    }, delayMs);
   }
 
   /** Marks the device unavailable when its connection stays away for a minute, instead of showing an old state. */
@@ -249,6 +263,7 @@ export class KonnectedDevice extends Homey.Device {
    * onDeleted is called when the user deleted the device.
    */
   async onDeleted() {
+    if (this.startTimer) this.homey.clearTimeout(this.startTimer);
     if (this.reconnectTimer) this.homey.clearTimeout(this.reconnectTimer);
     if (this.lostTimer) this.homey.clearTimeout(this.lostTimer);
     if (this.api) {
