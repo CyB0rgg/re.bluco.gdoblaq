@@ -4,6 +4,7 @@ import * as Konnected from '../../lib/Konnected';
 import { KonnectedDevice } from '../KonnectedDevice';
 import Capabilities, { RetiredCapabilities } from './Capabilities';
 import * as FirmwareCheck from '../../lib/Konnected/FirmwareCheck';
+import { RepeatFilter } from '../../lib/Konnected/RepeatFilter';
 
 type FirmwareInfo = { projectName: string, projectVersion: string, esphomeVersion: string };
 const FIRMWARE_CHECK_MS = 24 * 60 * 60 * 1000;
@@ -12,6 +13,7 @@ class Device extends KonnectedDevice {
 
   private firmware: FirmwareInfo | null = null;
   private firmwareTimer: NodeJS.Timeout | null = null;
+  private readonly doorCommands = new RepeatFilter();
 
   /**
    * onInit is called when the device is initialized.
@@ -142,10 +144,10 @@ class Device extends KonnectedDevice {
     this.registerCapabilityListener(Capabilities.OnOff, async (value: boolean) => {
       if (value) {
         this.log('Use the "OnOff" capability to open the garage door');
-        await this.api.openGarageDoor();
+        await this.moveDoor(1, () => this.api.openGarageDoor());
       } else {
         this.log('Use the "OnOff" capability to close the garage door');
-        await this.api.closeGarageDoor();
+        await this.moveDoor(0, () => this.api.closeGarageDoor());
       }
     });
 
@@ -153,17 +155,17 @@ class Device extends KonnectedDevice {
     this.registerCapabilityListener(Capabilities.GarageDoor.Closed, async (value: boolean) => {
       if (!value) {
         this.log('Use the "GarageDoor.Closed" capability to open the garage door');
-        await this.api.openGarageDoor();
+        await this.moveDoor(1, () => this.api.openGarageDoor());
       } else {
         this.log('Use the "GarageDoor.Closed" capability to close the garage door');
-        await this.api.closeGarageDoor();
+        await this.moveDoor(0, () => this.api.closeGarageDoor());
       }
     });
 
     // Window covering position capability
     this.registerCapabilityListener(Capabilities.GarageDoor.Position, async (value: number) => {
       this.log('Use the "GarageDoor.Position" capability to set the garage door position.', value);
-      await this.api.setGarageDoorPosition(value);
+      await this.moveDoor(value, () => this.api.setGarageDoorPosition(value));
     });
 
     // Device updates
@@ -174,6 +176,13 @@ class Device extends KonnectedDevice {
     }));
   }
 
+
+  /** Sends a door command (1 = open, 0 = closed) unless it repeats the previous one. */
+  private async moveDoor(position: number, send: () => Promise<void>): Promise<void> {
+    if (!await this.doorCommands.run(position, send)) {
+      this.log('Ignored a repeated garage door command.', position);
+    }
+  }
 
   /** Shows installed and latest firmware in the device settings; notifies once per new version. */
   private async checkFirmware(): Promise<void> {
