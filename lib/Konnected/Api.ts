@@ -126,15 +126,14 @@ export class Api extends TypedEmitter<IAllEvents> {
           reject(new UnauthorizedError(error.message));
         }
 
-        if (this._eventSource?.readyState === this._eventSource?.CONNECTING) {
-          if (retryCount < maxRetries) {
-            retryCount++;
-            this.emit(ApiEvents.Log, `Failed to connect to device. Retrying...${retryCount} of ${maxRetries}`);
-          } else {
-            this._eventSource?.removeEventListener(ESPHomeEvents.Error, connectionErrorListener);
-            this._eventSource?.close();
-            reject(new Error(error.message));
-          }
+        // CLOSED: the event source gave up (not an event stream, HTTP 404...) and will not try again.
+        if (this._eventSource?.readyState === this._eventSource?.CONNECTING && retryCount < maxRetries) {
+          retryCount++;
+          this.emit(ApiEvents.Log, `Failed to connect to device. Retrying...${retryCount} of ${maxRetries}`);
+        } else {
+          this._eventSource?.removeEventListener(ESPHomeEvents.Error, connectionErrorListener);
+          this._eventSource?.close();
+          reject(new Error(error.message));
         }
       };
       this._eventSource.addEventListener(ESPHomeEvents.Error, connectionErrorListener);

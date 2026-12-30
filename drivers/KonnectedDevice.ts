@@ -26,6 +26,10 @@ export class KonnectedDevice extends Homey.Device {
 
   private reconnectTimer: NodeJS.Timeout | null = null;
   private lostTimer: NodeJS.Timeout | null = null;
+  private startTimer: NodeJS.Timeout | null = null;
+  private preferredTimer: NodeJS.Timeout | null = null;
+  private attempt: { target: string, done: Promise<void> } | null = null;
+  private deleted = false;
 
   /**
    * Transports to try, in order. With an API encryption key only the native API is used: a wrong key must
@@ -49,18 +53,48 @@ export class KonnectedDevice extends Homey.Device {
     }
   }
 
-  /** Connects over the first transport that answers. */
+  /**
+   * Connects over the first transport that answers, one attempt at a time. A device that restarts is discovered
+   * several times in a row; overlapping attempts would replace each other's transport and end on the fallback.
+   */
   protected async connectTransport(details: { ipAddress: string, port: number }): Promise<void> {
     const options = {
       ...details,
       username: this.getSetting('username') || '',
       password: this.getSetting('password') || '',
     };
+    const target = JSON.stringify([options, this.getSetting('api_encryption_key') || '']);
+    if (this.attempt?.target === target) {
+      await this.attempt.done;
+      return;
+    }
+
+    const previous = this.attempt?.done;
+    const attempt = {
+      target,
+      done: (async () => {
+        await previous?.catch(() => undefined);
+        await this.tryTransports(options);
+      })(),
+    };
+    this.attempt = attempt;
+    try {
+      await attempt.done;
+    } finally {
+      if (this.attempt === attempt) this.attempt = null;
+    }
+  }
+
+  private async tryTransports(options: { ipAddress: string, port: number, username: string, password: string }): Promise<void> {
+    if (this.deleted) return;
+    if (this.preferredTimer) this.homey.clearTimeout(this.preferredTimer);
+    this.preferredTimer = null;
     let lastError: Error = new Error('No connection');
-    for (const api of this.createApis()) {
+    for (const [index, api] of this.createApis().entries()) {
       this.useApi(api);
       try {
         await api.connect(options);
+        if (index > 0) this.schedulePreferredTransport(options);
         return;
       } catch (error) {
         lastError = error as Error;
@@ -69,6 +103,34 @@ export class KonnectedDevice extends Homey.Device {
       }
     }
     throw lastError;
+  }
+
+  /**
+   * On the fallback, tries the preferred transport again every few minutes: Konnected's firmware restarts
+   * after 15 minutes without a native API client. The fallback stays in use until the other one answers.
+   */
+  private schedulePreferredTransport(options: { ipAddress: string, port: number, username: string, password: string }): void {
+    const fallback = this.api;
+    this.preferredTimer = this.homey.setTimeout(async () => {
+      this.preferredTimer = null;
+      const [probe] = this.createApis();
+      probe.on(Konnected.Events.Error, () => undefined);
+      try {
+        await probe.connect(options);
+      } catch (error) {
+        probe.disconnect();
+        this.log('Staying on the fallback connection:', (error as Error)?.message);
+        // Also while the device is away: the fallback reconnects by itself and would otherwise stay in use.
+        if (this.api === fallback && !this.preferredTimer && !this.attempt) this.schedulePreferredTransport(options);
+        return;
+      }
+      probe.disconnect();
+      await this.reconnect().catch(async (error: Error) => {
+        this.log('Lost the device while changing connection:', error?.message);
+        this.scheduleReconnect();
+        await this.setUnavailable(this.reason(error)).catch(this.error);
+      });
+    }, 5 * 60 * 1000);
   }
 
   /** Reconnects with the current settings, at the address used last. */
@@ -86,7 +148,7 @@ export class KonnectedDevice extends Homey.Device {
 
   /** Tries again in a minute, for as long as the device cannot be reached. */
   protected scheduleReconnect(): void {
-    if (this.reconnectTimer) return;
+    if (this.reconnectTimer || this.deleted) return;
     this.reconnectTimer = this.homey.setTimeout(() => {
       this.reconnectTimer = null;
       if (this.api.connected) return;
@@ -95,6 +157,40 @@ export class KonnectedDevice extends Homey.Device {
         this.scheduleReconnect();
       });
     }, 60 * 1000);
+  }
+
+  /**
+   * Connects to the address known from pairing when discovery has not found the device soon after the app
+   * started. Homey can take many minutes to report a device again after an app update or a reboot.
+   */
+  protected connectWithoutDiscovery(delayMs: number = 10 * 1000): void {
+    if (!this.getData().address) return;
+    this.startTimer = this.homey.setTimeout(() => {
+      this.startTimer = null;
+      if (this.api.connected || this.attempt) return; // discovery is ahead, maybe at a newer address
+      this.reconnect().catch(async (error: Error) => {
+        this.log('Not reachable at the known address:', error?.message);
+        this.scheduleReconnect();
+        await this.setUnavailable(this.reason(error)).catch(this.error);
+      });
+    }, delayMs);
+  }
+
+  /**
+   * Lets go of the connection when another device answers at our address (two openers whose addresses were
+   * swapped), so that a tile never moves the wrong door. Devices added by address have no MAC to compare.
+   */
+  protected checkIdentity(): void {
+    const plain = (id: unknown) => String(id).replace(/[^0-9a-f]/gi, '').toLowerCase();
+    const { id } = this.getData();
+    if (!/^([0-9a-f]{2}[:-]?){5}[0-9a-f]{2}$/i.test(String(id))) return;
+    this.bindApi(() => this.api.on(Konnected.Events.DeviceId, async (answered: string) => {
+      if (plain(answered).length !== 12 || plain(answered) === plain(id)) return;
+      this.log('Another device answers at this address:', answered);
+      this.api.disconnect();
+      this.scheduleReconnect();
+      await this.setUnavailable(this.homey.__('device.unreachable')).catch(this.error);
+    }));
   }
 
   /** Marks the device unavailable when its connection stays away for a minute, instead of showing an old state. */
@@ -249,6 +345,9 @@ export class KonnectedDevice extends Homey.Device {
    * onDeleted is called when the user deleted the device.
    */
   async onDeleted() {
+    this.deleted = true;
+    if (this.startTimer) this.homey.clearTimeout(this.startTimer);
+    if (this.preferredTimer) this.homey.clearTimeout(this.preferredTimer);
     if (this.reconnectTimer) this.homey.clearTimeout(this.reconnectTimer);
     if (this.lostTimer) this.homey.clearTimeout(this.lostTimer);
     if (this.api) {
@@ -257,6 +356,8 @@ export class KonnectedDevice extends Homey.Device {
   }
 
   async onDiscoveryAvailable(discoveryResult: Homey.DiscoveryResult): Promise<void> {
+    const { address } = discoveryResult as unknown as { address: string };
+    if (this.api.connected && this.api.ipAddress === address) return; // the known address was right
     await this.setUnavailable(this.app.locale.DEVICE.FOUND);
     await this.connect(discoveryResult);
   }
