@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.3.1] - 2026-12-30
+
+One tap now sends one command to the door. The app reconnects by itself after a restart or a power cut, and checks that it is talking to the right opener.
+
 ## [1.3.0] - 2026-12-29
 
 ### Changed

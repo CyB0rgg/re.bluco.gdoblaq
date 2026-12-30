@@ -7,6 +7,9 @@ It continues **io.konnected.blaq** by Tim Bellette (GPL-3.0), last changed in Ma
 GDO blaQ firmware 1.7 / ESPHome 2026, connection over the ESPHome native API, pairing by IP address, working
 discovery and a cleaner device page. See [CHANGELOG.md](CHANGELOG.md).
 
+Thanks to [@EricJilot](https://github.com/EricJilot) for the door command and reconnect fixes in 1.3.1, tested on his own
+door.
+
 ## How it connects
 
 1. **ESPHome native API** (TCP 6053), the interface Home Assistant uses. Konnected's firmware offers it without a

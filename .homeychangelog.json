@@ -30,5 +30,19 @@
     "en": "Works with the firmware Konnected ships without any setup: connects over the native API without a key, which also stops the restarts every 15 minutes. Automatic discovery fixed. Shows when the GDO blaQ is offline and reconnects by itself. All texts in 12 languages.",
     "nl": "Werkt zonder instellingen met de standaardfirmware van Konnected: verbindt zonder sleutel via de native API, wat ook de herstarts elke 15 minuten stopt. Automatisch zoeken hersteld. Toont wanneer de GDO blaQ offline is en verbindt zelf opnieuw. Alle teksten in 12 talen.",
     "de": "Funktioniert ohne Einrichtung mit der Standardfirmware von Konnected: Verbindung über die Native API ohne Schlüssel, das beendet auch die Neustarts alle 15 Minuten. Automatische Suche repariert. Zeigt, wenn der GDO blaQ offline ist, und verbindet sich selbst neu. Alle Texte in 12 Sprachen."
+  },
+  "1.3.1": {
+    "en": "One tap now sends one command to the door. The app reconnects by itself after a restart or a power cut, and checks that it is talking to the right opener.",
+    "nl": "Eén tik stuurt nu één opdracht naar de deur. De app verbindt zelf opnieuw na een herstart of stroomstoring en controleert of hij met de juiste opener praat.",
+    "de": "Einmal tippen sendet jetzt genau einen Befehl an das Tor. Die App verbindet sich nach einem Neustart oder Stromausfall selbst wieder und prüft, ob sie mit dem richtigen Antrieb spricht.",
+    "fr": "Un appui envoie désormais une seule commande à la porte. L'app se reconnecte d'elle-même après un redémarrage ou une coupure de courant, et vérifie qu'elle communique avec la bonne motorisation.",
+    "it": "Un tocco ora invia un solo comando alla porta. L'app si riconnette da sola dopo un riavvio o un'interruzione di corrente e verifica di comunicare con l'apriporta giusto.",
+    "sv": "Ett tryck skickar nu ett kommando till porten. Appen återansluter själv efter en omstart eller ett strömavbrott och kontrollerar att den pratar med rätt öppnare.",
+    "no": "Ett trykk sender nå én kommando til porten. Appen kobler seg til igjen av seg selv etter en omstart eller et strømbrudd, og sjekker at den snakker med riktig åpner.",
+    "es": "Un toque ahora envía una sola orden a la puerta. La app se vuelve a conectar sola tras un reinicio o un corte de luz y comprueba que habla con el abridor correcto.",
+    "da": "Et tryk sender nu én kommando til porten. Appen forbinder selv igen efter en genstart eller et strømsvigt og kontrollerer, at den taler med den rigtige åbner.",
+    "ru": "Одно нажатие теперь отправляет воротам одну команду. Приложение само переподключается после перезапуска или отключения питания и проверяет, что связано с нужным приводом.",
+    "pl": "Jedno dotknięcie wysyła teraz jedno polecenie do bramy. Aplikacja sama łączy się ponownie po restarcie lub zaniku zasilania i sprawdza, czy komunikuje się z właściwym napędem.",
+    "ko": "이제 한 번 탭하면 문에 명령이 한 번만 전송됩니다. 재시작이나 정전 후 앱이 스스로 다시 연결되며, 올바른 개폐기와 통신하는지 확인합니다."
   }
 }
